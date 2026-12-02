@@ -7,7 +7,7 @@
    Precios en guaraníes (Gs), sin puntos.
    ========================================================================== */
 
-window.ATTX = {
+export const catalog = {
   brand: {
     name: 'ATTX Detailing',
     // Punto de partida para calcular la distancia de traslado
@@ -21,6 +21,8 @@ window.ATTX = {
 
   plans: {
     express: {
+      tagline: 'Mantenimiento rápido',
+      bestFor: 'Ideal para mantener un auto que ya está en buen estado.',
       name: 'Plan Express / Mant.',
       shortName: 'Plan Express',
       icon: 'zap',
@@ -39,6 +41,8 @@ window.ATTX = {
       ],
     },
     detallado: {
+      tagline: 'Equilibrio ideal',
+      bestFor: 'Limpieza completa con protección y revitalización de plásticos.',
       name: 'Plan Detallado',
       shortName: 'Plan Detallado',
       icon: 'sparkles',
@@ -63,6 +67,8 @@ window.ATTX = {
       ],
     },
     premium: {
+      tagline: 'Protección máxima',
+      bestFor: 'Renovación total con recubrimiento de silicio por hasta 12 meses.',
       name: 'Plan Premium+',
       shortName: 'Plan Premium+',
       icon: 'crown',
@@ -90,6 +96,8 @@ window.ATTX = {
       ],
     },
     interior: {
+      tagline: 'Solo interior',
+      bestFor: 'Renueva el interior completo: tapizados, techo y vidrios.',
       name: 'Interior Premium',
       shortName: 'Interior Premium',
       icon: 'droplets',
@@ -171,19 +179,8 @@ window.ATTX = {
   ],
 
   contacts: [
-    { label: 'WhatsApp · Tomás',   href: 'https://wa.me/595986150575',            icon: 'message-circle' },
-    { label: 'WhatsApp · Mathias', href: 'https://wa.me/595983236082',            icon: 'message-circle' },
+    { label: 'WhatsApp · Tomás',   href: 'https://wa.me/595986150575',            icon: 'message-circle', whatsapp: '595986150575' },
+    { label: 'WhatsApp · Mathias', href: 'https://wa.me/595983236082',            icon: 'message-circle', whatsapp: '595983236082' },
     { label: 'Instagram',          href: 'https://instagram.com/attx_detailing', icon: 'instagram' },
-  ],
-
-  tips: [
-    { icon: 'sun',          tone: 'amber',  title: 'Protegé tu vehículo del sol',          text: 'Recomendamos estacionar en sombra o garaje para preservar el brillo, la pintura y la durabilidad de tus recubrimientos.' },
-    { icon: 'droplet',      tone: 'sky',    title: 'Lavado regular',                       text: 'Lavá tu vehículo cada 2 semanas para mantener la protección y el brillo impecable.' },
-    { icon: 'flask-conical',tone: 'green',  title: 'Productos que marcan la diferencia',   text: 'Usá únicamente shampoo pH neutro y productos compatibles con los tratamientos de ATTX Detailing para asegurar resultados duraderos.' },
-    { icon: 'sparkles',     tone: 'gold',   title: 'Mantenimiento profesional',            text: 'Un detallado profesional cada 2 o 3 meses garantiza máxima protección, estética y conservación de los recubrimientos.' },
-    { icon: 'zap',          tone: 'slate',  title: 'Plan Express: mantenimiento eficiente', text: 'Ideal para mantenimiento quincenal: lavado completo + aspirado rápido. Perfecto para mantener el resultado de un detallado anterior sin gastar de más.' },
-    { icon: 'star',         tone: 'blue',   title: 'Plan Detallado: nuestro estándar',     text: 'El equilibrio perfecto entre protección y estética. Incluye recubrimiento hidrorrepelente y revitalización de plásticos; el más elegido por nuestros clientes.' },
-    { icon: 'crown',        tone: 'gold',   title: 'Plan Premium+: nivel ATTX',            text: 'Protección avanzada con recubrimiento a base de silicio (hasta 12 meses). Incluye remoción de lluvia ácida y limpieza profunda nivel 3. El máximo estándar.' },
-    { icon: 'target',       tone: 'green',  title: 'Recomendación de la casa',             text: 'Una combinación completa para interior y exterior, ideal si tu vehículo necesita una renovación total.' },
   ],
 };

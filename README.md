@@ -1,24 +1,64 @@
 # ATTX Detailing · Cotizador
 
-Online quote calculator for ATTX Detailing services. A static site with no build step: open `index.html` or publish the folder on any static hosting (GitHub Pages, Netlify, Vercel).
+Landing page and online quote calculator for ATTX Detailing. Customers pick their vehicle, plan, extras and home-transfer distance, see the total instantly, and send the quote by WhatsApp. Static site: **no build step, no dependencies to install**.
 
-## Structure
+## Run it locally
 
-```
-index.html              Semantic page structure
-assets/css/styles.css   Styles with design tokens (colors, spacing, type)
-assets/js/data.js       ⭐ Prices, plans, extras, transfer fees, contacts and tips
-assets/js/app.js        Quote logic, carousel, menu, copy/print/image
-assets/img/             Logo and favicon
+The page uses ES modules, so it must be served over HTTP (opening `index.html` by double-click will not work):
+
+```bash
+python3 -m http.server 8000
 ```
 
-## How to update prices or services
+Then open http://localhost:8000. In VS Code you can also use the *Live Server* extension.
 
-Everything is edited in **`assets/js/data.js`**. The interface is generated from that file, so you don't need to touch the HTML:
+## Project structure
 
-- **Plan prices:** `plans.<plan>.prices.auto` / `.camioneta`
-- **Extras:** the `extras` list (name, description, prices, which plan includes them)
-- **Transfer:** `transferTiers` (maximum km and price per tier)
-- **Contacts and tips:** `contacts` and `tips`
+```
+index.html                    Page structure (semantic HTML)
+assets/
+├── css/                      Styles, one file per concern
+│   ├── tokens.css            Design tokens: colors, type scale, spacing, radii
+│   ├── base.css              Reset, self-hosted fonts, utilities
+│   ├── components.css        Buttons, inputs, switch, badges, advisor options
+│   ├── layout.css            Top bar, sections, numbered steps
+│   ├── sections.css          Hero, how it works, FAQ, contact CTA, footer
+│   ├── plans.css             Plan carousel and plan detail
+│   ├── quote.css             Extras, quantity and transfer
+│   ├── compare.css           Plan comparison table
+│   ├── tips.css              Tips carousel
+│   ├── summary.css           Fixed total bar
+│   ├── overlays.css          Drawer, dialogs, bottom sheet, toast
+│   └── responsive.css        Breakpoints, reduced motion, print
+├── js/
+│   ├── main.js               Entry point: wires every module together
+│   ├── data/
+│   │   ├── catalog.js        ⭐ Prices, plans, extras, transfer fees, contacts
+│   │   └── content.js        ⭐ FAQ, steps, advisor questions, tips
+│   ├── core/                 State (with local persistence), pricing rules, formatting, DOM helpers
+│   ├── components/           Reusable UI: carousel, drawer, dialogs, tips, toast
+│   └── features/             One module per feature: vehicle, plans, extras, transfer,
+│                             compare, advisor, summary, share (WhatsApp/copy), receipt (print/image)
+├── fonts/                    Sora + Inter (self-hosted, variable)
+├── vendor/                   Pinned third-party libraries (Lucide icons, html2canvas)
+└── img/                      Logo and favicon
+```
 
-Colors and spacing are defined as CSS variables at the top of `styles.css` (`:root`).
+## How to update prices or content
+
+Everything the customer sees is generated from two files, so you do not need to touch the HTML:
+
+- **`assets/js/data/catalog.js`** — plan prices (`plans.<plan>.prices`), extras, transfer tiers (`transferTiers`), contacts and the starting point for distance calculation.
+- **`assets/js/data/content.js`** — FAQ answers, the "how it works" steps, the plan advisor questions and the tips.
+
+The FAQ reads prices and times from the catalog, so it stays in sync automatically. Colors, fonts and spacing are CSS variables at the top of `assets/css/tokens.css`.
+
+## Features
+
+- Instant total with price breakdown, saved in the browser so the customer can come back to it
+- **Send the quote by WhatsApp** (message pre-written, choose between contacts)
+- Plan advisor: two questions and it recommends a plan
+- Side-by-side plan comparison table, always matching the selected vehicle
+- Home-transfer cost from GPS, address search or pasted coordinates
+- Copy, print, save as image and native share
+- FAQ, care tips, accessible (keyboard, screen reader, reduced motion), mobile first

@@ -1,0 +1,133 @@
+/* Plan carousel and selected plan detail */
+/* 6. Carrusel de planes ---------------------------------------------------- */
+.carousel {
+  position: relative;
+  margin-inline: calc(var(--sp-4) * -1);
+}
+.carousel::before, .carousel::after {
+  content: ''; position: absolute; top: 0; bottom: 0; z-index: 2;
+  width: 28px; pointer-events: none;
+}
+.carousel::before { left: 0;  background: linear-gradient(to right, var(--bg), transparent); }
+.carousel::after  { right: 0; background: linear-gradient(to left,  var(--bg), transparent); }
+
+.carousel__track {
+  position: relative;
+  display: flex; gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-4) var(--sp-4);
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.carousel__track::-webkit-scrollbar { display: none; }
+.carousel__track.is-snapping { scroll-snap-type: x mandatory; }
+
+.plan-card {
+  --plan: var(--brand);
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(150px, 42vw, 176px);
+  scroll-snap-align: center;
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-1);
+  padding: var(--sp-4);
+  text-align: left;
+  background: var(--surface);
+  background-image: linear-gradient(150deg, color-mix(in srgb, var(--plan) 10%, transparent), transparent 70%);
+  border: 1.5px solid color-mix(in srgb, var(--plan) 28%, transparent);
+  border-radius: var(--r-lg);
+  color: var(--text);
+  transition: transform var(--dur) var(--ease), border-color var(--dur) var(--ease),
+              box-shadow var(--dur) var(--ease), opacity var(--dur) var(--ease);
+}
+.plan-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--plan) 55%, transparent); }
+
+.plan-card[data-plan="express"]   { --plan: var(--plan-express); }
+.plan-card[data-plan="detallado"] { --plan: var(--plan-detallado); }
+.plan-card[data-plan="premium"]   { --plan: var(--plan-premium); }
+.plan-card[data-plan="interior"]  { --plan: var(--plan-interior); }
+
+.plan-card__top { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-bottom: var(--sp-2); }
+.plan-card__icon {
+  display: grid; place-items: center;
+  width: 32px; height: 32px;
+  border-radius: var(--r-sm);
+  color: var(--plan);
+  background: color-mix(in srgb, var(--plan) 14%, transparent);
+}
+.plan-card__icon .lucide { width: 16px; height: 16px; }
+.plan-card__name { font-family: var(--font-display); font-size: var(--fs-sm); font-weight: 700; line-height: 1.3; }
+.plan-card__time { display: flex; align-items: center; gap: var(--sp-1); font-size: var(--fs-xs); color: var(--text-subtle); }
+.plan-card__time .lucide { width: 12px; height: 12px; }
+.plan-card__price {
+  margin-top: var(--sp-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.plan-card .badge { margin-bottom: var(--sp-1); }
+
+.plan-card__check {
+  display: grid; place-items: center;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  color: transparent;
+  transition: all var(--dur) var(--ease);
+}
+.plan-card__check .lucide { width: 13px; height: 13px; stroke-width: 3; }
+
+.plan-card[aria-checked="true"] {
+  border-color: var(--plan);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--plan) 22%, transparent),
+              inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.plan-card[aria-checked="true"] .plan-card__check {
+  background: var(--plan);
+  border-color: var(--plan);
+  color: #0b1525;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--plan) 22%, transparent);
+}
+.carousel__track.has-selection .plan-card[aria-checked="false"] { opacity: 0.6; }
+.carousel__track.has-selection .plan-card[aria-checked="false"]:hover { opacity: 0.9; }
+
+/* 7. Detalle del plan ------------------------------------------------------ */
+.plan-detail {
+  --plan: var(--brand);
+  margin-top: var(--sp-2);
+  padding: var(--sp-4);
+  border: 1px solid color-mix(in srgb, var(--plan) 30%, transparent);
+  border-radius: var(--r-lg);
+  background: color-mix(in srgb, var(--plan) 6%, var(--surface));
+}
+.plan-detail.is-entering { animation: fade-up 350ms var(--ease); }
+.plan-detail__head { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-4); }
+.plan-detail__icon {
+  display: grid; place-items: center;
+  width: 40px; height: 40px;
+  border-radius: var(--r-md);
+  color: var(--plan);
+  background: color-mix(in srgb, var(--plan) 15%, transparent);
+}
+.plan-detail__name { font-family: var(--font-display); font-size: var(--fs-md); font-weight: 700; }
+.plan-detail__meta { display: flex; align-items: center; gap: var(--sp-1); font-size: var(--fs-sm); color: var(--text-muted); }
+.plan-detail__meta .lucide { width: 14px; height: 14px; color: var(--plan); }
+
+.benefits { display: grid; gap: var(--sp-4); }
+.benefits__group-title {
+  margin-bottom: var(--sp-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--plan);
+}
+.benefits__list { display: grid; gap: var(--sp-2); }
+.benefits__item { display: flex; gap: var(--sp-2); font-size: var(--fs-sm); color: var(--text-muted); line-height: 1.45; }
+.benefits__item .lucide { width: 16px; height: 16px; margin-top: 1px; color: var(--plan); }
+
+
+.plan-card__tagline { font-size: var(--fs-xs); color: var(--text-muted); line-height: 1.35; }
+.plan-detail__best { margin-bottom: var(--sp-4); font-size: var(--fs-sm); color: var(--text-muted); }
