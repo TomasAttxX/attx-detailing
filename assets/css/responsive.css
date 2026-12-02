@@ -1,0 +1,54 @@
+/* Responsive, motion preferences and print */
+/* 12. Responsive ----------------------------------------------------------- */
+@media (min-width: 640px) {
+  :root { --summary-h: 84px; }
+
+  .step { padding: var(--sp-6); }
+  .carousel { margin-inline: calc(var(--sp-6) * -1); }
+  .carousel__track { padding-inline: var(--sp-6); }
+  .plan-card { width: 180px; }
+
+}
+
+@media (min-width: 1024px) {
+  :root { --container: 720px; }
+}
+
+@media (hover: none) {
+  .plan-card:hover { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .topbar, .summary-bar, .drawer, .tips { display: none !important; }
+}
+
+/* Extra responsive rules for the landing */
+@media (max-width: 899px) {
+  body.show-bar .topbar__cta { display: none; }   /* el botón de WhatsApp ya está en la barra inferior */
+}
+@media (min-width: 480px) {
+  .hide-sm { display: inline; }
+}
+@media (min-width: 640px) {
+  .how { grid-template-columns: repeat(2, 1fr); }
+  .section { padding-block: var(--sp-10) var(--sp-10); }
+  .cta { padding: var(--sp-10) var(--sp-8); }
+  .summary-bar__total { font-size: 1.75rem; }
+}
+@media (min-width: 900px) {
+  .topbar__nav { display: flex; }
+  .how { grid-template-columns: repeat(4, 1fr); }
+  .how__step { grid-template-columns: 1fr; row-gap: var(--sp-3); }
+  .how__icon { grid-row: auto; }
+  .hero { padding-bottom: var(--sp-10); }
+  .compare { min-width: 0; }
+}

@@ -1,0 +1,143 @@
+/* Landing sections: hero, how it works, FAQ, contact CTA and footer */
+
+/* Hero --------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  margin-top: calc(var(--topbar-h) * -1);
+  padding: calc(var(--topbar-h) + var(--sp-10)) 0 var(--sp-10);
+  text-align: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero__glow {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(74, 127, 212, 0.32), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 85% 30%, rgba(217, 171, 120, 0.12), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 10% 40%, rgba(74, 127, 212, 0.14), transparent 70%);
+}
+.hero__glow::after {
+  content: ''; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 20%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 20%, #000 20%, transparent 75%);
+}
+.hero__inner { max-width: 760px; }
+
+.hero__title {
+  margin-top: var(--sp-4);
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.text-gradient {
+  background: linear-gradient(110deg, #9cc0f7 0%, #ffffff 45%, #e5bd90 100%);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+}
+.hero__lead {
+  max-width: 52ch;
+  margin: var(--sp-5) auto 0;
+  font-size: 1.0625rem;
+  color: var(--text-muted);
+  text-wrap: pretty;
+}
+.hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-3); margin-top: var(--sp-8); }
+.hero__chips {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-2);
+  margin-top: var(--sp-8);
+}
+.hero__chips li {
+  display: inline-flex; align-items: center; gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.hero__chips .lucide { width: 14px; height: 14px; color: var(--brand-light); }
+.hero__chips b { color: var(--text); font-weight: 600; }
+
+/* How it works ------------------------------------------------------------- */
+.how { display: grid; gap: var(--sp-3); grid-template-columns: 1fr; counter-reset: none; }
+.how__step {
+  position: relative;
+  display: grid; grid-template-columns: auto 1fr; column-gap: var(--sp-4);
+  padding: var(--sp-5);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+}
+.how__num {
+  position: absolute; top: var(--sp-3); right: var(--sp-4);
+  font-family: var(--font-display); font-size: 2rem; font-weight: 700; line-height: 1;
+  color: rgba(255, 255, 255, 0.06);
+}
+.how__icon {
+  grid-row: span 2;
+  display: grid; place-items: center;
+  width: 44px; height: 44px;
+  border-radius: var(--r-md);
+  background: rgba(74, 127, 212, 0.14);
+  border: 1px solid rgba(74, 127, 212, 0.3);
+  color: var(--brand-light);
+}
+.how__title { font-family: var(--font-display); font-size: var(--fs-md); font-weight: 600; letter-spacing: -0.01em; }
+.how__text { margin-top: var(--sp-1); font-size: var(--fs-sm); color: var(--text-muted); }
+
+/* FAQ ---------------------------------------------------------------------- */
+.faq { display: grid; gap: var(--sp-2); }
+.faq__item {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  transition: border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+.faq__item[open] { border-color: rgba(74, 127, 212, 0.4); background: var(--surface-2); }
+.faq__item summary {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-5);
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  list-style: none;
+}
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary:focus-visible { border-radius: var(--r-md); }
+.faq__chev { color: var(--brand-light); transition: transform var(--dur) var(--ease); }
+.faq__item[open] .faq__chev { transform: rotate(45deg); }
+.faq__item p { padding: 0 var(--sp-5) var(--sp-5); color: var(--text-muted); font-size: var(--fs-sm); line-height: 1.65; animation: fade-up 250ms var(--ease); }
+
+/* Contact CTA -------------------------------------------------------------- */
+.cta {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: var(--sp-10) var(--sp-5);
+  text-align: center;
+  border: 1px solid rgba(74, 127, 212, 0.35);
+  border-radius: var(--r-xl);
+  background:
+    radial-gradient(ellipse 70% 90% at 50% 0%, rgba(74, 127, 212, 0.28), transparent 70%),
+    linear-gradient(160deg, #0f2140, #0a1730);
+}
+.cta__title { font-family: var(--font-display); font-size: var(--fs-2xl); font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; text-wrap: balance; }
+.cta__lead { max-width: 44ch; margin: var(--sp-3) auto 0; color: var(--text-muted); }
+.cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sp-3); margin-top: var(--sp-6); }
+
+/* Footer ------------------------------------------------------------------- */
+.site-footer {
+  padding: var(--sp-8) 0 calc(var(--summary-h) + var(--sp-8) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  font-size: var(--fs-xs);
+  color: var(--text-subtle);
+}
+.site-footer__inner { display: grid; justify-items: center; gap: var(--sp-2); text-align: center; }
+.site-footer img { width: 84px; height: auto; margin-bottom: var(--sp-2); opacity: 0.9; }
+.site-footer__note { max-width: 52ch; }

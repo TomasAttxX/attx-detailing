@@ -1,0 +1,76 @@
+/* Topbar, page sections, and numbered steps */
+
+/* Top bar ------------------------------------------------------------------ */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  height: var(--topbar-h);
+  background: rgba(6, 12, 23, 0.7);
+  backdrop-filter: saturate(150%) blur(16px);
+  -webkit-backdrop-filter: saturate(150%) blur(16px);
+  border-bottom: 1px solid transparent;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.topbar.is-scrolled { background: rgba(6, 12, 23, 0.88); border-bottom-color: var(--border); }
+.topbar__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); }
+.topbar__left { display: flex; align-items: center; gap: var(--sp-3); }
+.topbar__logo { display: block; line-height: 0; border-radius: var(--r-sm); }
+.topbar__logo img { width: 64px; height: auto; }
+.topbar__nav { display: none; gap: var(--sp-1); }
+.topbar__nav a {
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+.topbar__nav a:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+.topbar__cta .lucide { width: 16px; height: 16px; }
+
+/* Sections ----------------------------------------------------------------- */
+.container--wide { max-width: 1040px; }
+.section { padding-block: var(--sp-10); }
+.section--quote { padding-top: var(--sp-6); }
+
+.section-head { margin-bottom: var(--sp-6); text-align: center; }
+.section-head__title {
+  margin-top: var(--sp-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.section-head__lead { max-width: 46ch; margin: var(--sp-3) auto 0; color: var(--text-muted); text-wrap: pretty; }
+
+/* Steps -------------------------------------------------------------------- */
+.step {
+  padding: var(--sp-4);
+  margin-bottom: var(--sp-4);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012));
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-sm);
+}
+.step__title {
+  display: flex; align-items: center; gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.step__num {
+  display: inline-grid; place-items: center;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(74, 127, 212, 0.35), rgba(74, 127, 212, 0.12));
+  border: 1px solid rgba(126, 168, 236, 0.45);
+  color: var(--brand-light);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+.step__hint { margin: calc(var(--sp-2) * -1) 0 var(--sp-4); font-size: var(--fs-sm); color: var(--text-subtle); }
+.quote-end { margin-top: var(--sp-6); }

@@ -3,47 +3,77 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>ATTX Detailing · Cotizador de servicios</title>
-  <meta name="description" content="Cotizá online el detailing de tu vehículo con ATTX Detailing: planes Express, Detallado, Premium+ e Interior Premium, extras y traslado a domicilio.">
+  <title>ATTX Detailing · Cotizador de detailing automotriz</title>
+  <meta name="description" content="Calculá cuánto cuesta el detailing de tu vehículo en segundos: compará planes, sumá extras, calculá el traslado a domicilio y enviá tu presupuesto por WhatsApp.">
   <meta name="theme-color" content="#060c17">
   <meta name="color-scheme" content="dark">
 
-  <!-- Open Graph (vista previa al compartir el link) -->
+  <!-- Vista previa al compartir el link -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="ATTX Detailing · Cotizador de servicios">
+  <meta property="og:title" content="ATTX Detailing · Cotizador de detailing automotriz">
   <meta property="og:description" content="Armá tu presupuesto de detailing en segundos: elegí plan, extras y traslado.">
   <meta property="og:locale" content="es_PY">
+  <meta name="twitter:card" content="summary">
 
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 
-  <!-- Tipografías -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap">
+  <!-- Tipografías autoalojadas -->
+  <link rel="preload" href="assets/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/sections.css">
+  <link rel="stylesheet" href="assets/css/plans.css">
+  <link rel="stylesheet" href="assets/css/quote.css">
+  <link rel="stylesheet" href="assets/css/compare.css">
+  <link rel="stylesheet" href="assets/css/tips.css">
+  <link rel="stylesheet" href="assets/css/summary.css">
+  <link rel="stylesheet" href="assets/css/overlays.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
 
-  <!-- Íconos (versión fijada) -->
-  <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
-  <script defer src="assets/js/data.js"></script>
-  <script defer src="assets/js/app.js"></script>
+  <script defer src="assets/vendor/lucide-0.263.0.min.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutomotiveBusiness",
+    "name": "ATTX Detailing",
+    "description": "Detailing automotriz: planes Express, Detallado, Premium+ e Interior Premium, con servicio a domicilio.",
+    "sameAs": ["https://instagram.com/attx_detailing"]
+  }
+  </script>
 </head>
 
-<body>
-  <a class="skip-link" href="#main">Saltar al cotizador</a>
+<body id="top">
+  <a class="skip-link" href="#cotizador">Saltar al cotizador</a>
 
   <!-- ============================== BARRA SUPERIOR ============================== -->
   <header class="topbar">
-    <div class="container topbar__inner">
-      <button class="icon-btn" type="button" data-action="open-drawer"
-              aria-label="Abrir menú" aria-controls="drawer" aria-expanded="false">
-        <i data-lucide="menu"></i>
+    <div class="container container--wide topbar__inner">
+      <div class="topbar__left">
+        <button class="icon-btn" type="button" data-action="open-drawer"
+                aria-label="Abrir menú" aria-controls="drawer" aria-expanded="false">
+          <i data-lucide="menu"></i>
+        </button>
+        <a class="topbar__logo" href="#top" aria-label="ATTX Detailing, ir al inicio">
+          <img src="assets/img/logo.svg" alt="" width="64" height="37">
+        </a>
+      </div>
+
+      <nav class="topbar__nav" aria-label="Secciones">
+        <a href="#cotizador">Cotizador</a>
+        <a href="#planes">Planes</a>
+        <a href="#preguntas">Preguntas</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <button class="btn btn--primary btn--sm topbar__cta" type="button" data-action="whatsapp">
+        <i data-lucide="message-circle"></i><span>WhatsApp</span>
       </button>
-      <span class="topbar__brand" aria-hidden="true">ATTX Detailing</span>
-      <a class="icon-btn icon-btn--accent" id="topbar-whatsapp" href="https://wa.me/595986150575"
-         target="_blank" rel="noopener noreferrer" aria-label="Escribinos por WhatsApp">
-        <i data-lucide="message-circle"></i>
-      </a>
     </div>
   </header>
 
@@ -59,6 +89,15 @@
 
     <nav class="drawer__body">
       <section class="drawer__section">
+        <h2 class="drawer__title">Ir a</h2>
+        <div class="drawer__list">
+          <a class="drawer__link" href="#cotizador"><i data-lucide="calculator"></i><span>Cotizador</span></a>
+          <a class="drawer__link" href="#planes"><i data-lucide="columns"></i><span>Comparar planes</span></a>
+          <a class="drawer__link" href="#preguntas"><i data-lucide="help-circle"></i><span>Preguntas frecuentes</span></a>
+        </div>
+      </section>
+
+      <section class="drawer__section">
         <h2 class="drawer__title">Detalle de planes</h2>
         <div class="drawer__list" id="drawer-plans"></div>
       </section>
@@ -67,11 +106,6 @@
         <h2 class="drawer__title">Contacto</h2>
         <div class="drawer__list" id="drawer-contacts"></div>
       </section>
-
-      <div class="callout">
-        <i data-lucide="lightbulb"></i>
-        <p>Sumá extras para adaptar el presupuesto a lo que tu vehículo necesita.</p>
-      </div>
     </nav>
 
     <div class="drawer__foot">
@@ -89,142 +123,257 @@
     </div>
   </aside>
 
-  <!-- ============================== CONTENIDO ============================== -->
-  <main id="main" class="container main">
+  <main id="main">
 
-    <section class="hero">
-      <img src="assets/img/logo.svg" alt="ATTX Detailing" class="hero__logo" width="168" height="97">
-      <p class="eyebrow">Cotizador online</p>
-      <h1 class="hero__title">Cotizador de Servicios de Detailing</h1>
-      <p class="hero__lead">Elegí tu vehículo, el plan y los extras. El total se actualiza al instante.</p>
-    </section>
-
-    <!-- Paso 1 · Vehículo -->
-    <section class="step" aria-labelledby="step-vehicle">
-      <h2 class="step__title" id="step-vehicle"><span class="step__num">1</span>Tu vehículo</h2>
-
-      <div class="segmented" role="radiogroup" aria-label="Tipo de vehículo" id="vehicle-toggle"></div>
-
-      <div class="field">
-        <label class="field__label" for="vehicle-model">Modelo <span class="field__optional">(opcional)</span></label>
-        <input class="input" type="text" id="vehicle-model" placeholder="Ej: Hyundai HB20"
-               autocomplete="off" maxlength="60">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <p class="eyebrow">Detailing automotriz</p>
+        <h1 class="hero__title" id="hero-title">
+          Sabé cuánto cuesta el detailing de tu vehículo, <span class="text-gradient">en segundos</span>
+        </h1>
+        <p class="hero__lead">
+          Elegí tu plan, sumá extras y calculá el traslado a domicilio. Armá tu presupuesto
+          vos mismo y enviánoslo por WhatsApp para reservar.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary btn--lg" href="#cotizador"><i data-lucide="calculator"></i><span>Armar mi presupuesto</span></a>
+          <a class="btn btn--ghost btn--lg" href="#planes"><i data-lucide="columns"></i><span>Comparar planes</span></a>
+        </div>
+        <ul class="hero__chips" aria-label="Ventajas">
+          <li><i data-lucide="zap"></i>Precio al instante</li>
+          <li><i data-lucide="tag"></i>Desde <b id="hero-from"></b></li>
+          <li><i data-lucide="map-pin"></i>Servicio a domicilio</li>
+          <li><i data-lucide="message-circle"></i>Reservá por WhatsApp</li>
+        </ul>
       </div>
     </section>
 
-    <!-- Paso 2 · Plan -->
-    <section class="step" aria-labelledby="step-plan">
-      <h2 class="step__title" id="step-plan"><span class="step__num">2</span>Elegí tu plan</h2>
-
-      <div class="carousel">
-        <div class="carousel__track" id="plans-track" role="radiogroup" aria-label="Planes"></div>
+    <!-- ============================== CÓMO FUNCIONA ============================== -->
+    <section class="section" aria-labelledby="how-title">
+      <div class="container container--wide">
+        <header class="section-head">
+          <p class="eyebrow">Cómo funciona</p>
+          <h2 class="section-head__title" id="how-title">Tu presupuesto en 4 pasos</h2>
+        </header>
+        <ol class="how" id="steps-list"></ol>
       </div>
-
-      <article class="plan-detail" id="plan-detail" aria-live="polite"></article>
     </section>
 
-    <!-- Paso 3 · Extras -->
-    <section class="step" aria-labelledby="step-extras">
-      <h2 class="step__title" id="step-extras"><span class="step__num">3</span>Personalizá tu servicio</h2>
+    <!-- ============================== COTIZADOR ============================== -->
+    <section class="section section--quote" id="cotizador" aria-labelledby="quote-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Cotizador</p>
+          <h2 class="section-head__title" id="quote-title">Armá tu presupuesto</h2>
+          <p class="section-head__lead">El total se actualiza al instante y queda guardado en tu dispositivo.</p>
+        </header>
 
-      <div class="notice" id="extras-notice" hidden></div>
-      <div id="extras-list"></div>
-    </section>
+        <!-- Paso 1 · Vehículo -->
+        <section class="step" aria-labelledby="step-vehicle">
+          <h3 class="step__title" id="step-vehicle"><span class="step__num">1</span>Tu vehículo</h3>
+          <div class="segmented" role="radiogroup" aria-label="Tipo de vehículo" id="vehicle-toggle"></div>
+          <div class="field">
+            <label class="field__label" for="vehicle-model">Modelo <span class="field__optional">(opcional)</span></label>
+            <input class="input" type="text" id="vehicle-model" placeholder="Ej: Hyundai HB20" autocomplete="off" maxlength="60">
+          </div>
+        </section>
 
-    <!-- Paso 4 · Traslado -->
-    <section class="step" aria-labelledby="step-transfer">
-      <h2 class="step__title" id="step-transfer"><span class="step__num">4</span>Traslado a domicilio</h2>
+        <!-- Paso 2 · Plan -->
+        <section class="step" id="paso-plan" aria-labelledby="step-plan">
+          <h3 class="step__title" id="step-plan"><span class="step__num">2</span>Elegí tu plan</h3>
 
-      <!-- Modo normal: GPS o búsqueda de dirección -->
-      <div id="transfer-auto">
-        <button class="btn btn--secondary btn--block" type="button" data-action="use-gps" id="gps-btn">
-          <i data-lucide="locate-fixed"></i><span id="gps-label">Usar mi ubicación</span>
-        </button>
-
-        <div class="divider-text"><span>o buscá una dirección</span></div>
-
-        <form class="search" id="address-form" role="search" autocomplete="off">
-          <label class="visually-hidden" for="address-input">Dirección o coordenadas</label>
-          <input class="input" type="search" id="address-input"
-                 placeholder="Barrio, ciudad o coordenadas (-25.35, -57.47)">
-          <button class="btn btn--primary btn--icon" type="submit" aria-label="Buscar dirección">
-            <i data-lucide="search"></i>
+          <button class="advisor-cta" type="button" data-action="open-advisor">
+            <span class="advisor-cta__icon"><i data-lucide="wand-2"></i></span>
+            <span class="advisor-cta__text">
+              <strong>¿No sabés cuál elegir?</strong>
+              <span>Respondé 2 preguntas y te recomendamos un plan.</span>
+            </span>
+            <i data-lucide="chevron-right"></i>
           </button>
-        </form>
-        <ul class="suggestions" id="address-suggestions" hidden></ul>
-      </div>
 
-      <!-- Modo avanzado: selección manual de distancia -->
-      <div class="field" id="transfer-manual" hidden>
-        <label class="field__label" for="distance-select">Distancia al cliente</label>
-        <div class="select">
-          <select class="input" id="distance-select"></select>
-          <i data-lucide="chevron-down"></i>
-        </div>
-      </div>
+          <div class="carousel">
+            <div class="carousel__track" id="plans-track" role="radiogroup" aria-label="Planes"></div>
+          </div>
+          <article class="plan-detail" id="plan-detail" aria-live="polite"></article>
+        </section>
 
-      <p class="form-error" id="location-error" role="alert" hidden></p>
-      <div class="result-card" id="location-result" hidden>
-        <i data-lucide="map-pin"></i>
-        <div>
-          <p class="result-card__meta" id="distance-text"></p>
-          <p class="result-card__value" id="transfer-display"></p>
+        <!-- Paso 3 · Extras -->
+        <section class="step" aria-labelledby="step-extras">
+          <h3 class="step__title" id="step-extras"><span class="step__num">3</span>Personalizá tu servicio</h3>
+          <div class="notice" id="extras-notice" hidden></div>
+          <div id="extras-list"></div>
+        </section>
+
+        <!-- Paso 4 · Traslado -->
+        <section class="step" aria-labelledby="step-transfer">
+          <h3 class="step__title" id="step-transfer"><span class="step__num">4</span>Traslado a domicilio</h3>
+          <p class="step__hint">Calculamos el costo según la distancia desde nuestro punto de partida. Hasta 1 km no tiene costo.</p>
+
+          <div id="transfer-auto">
+            <button class="btn btn--secondary btn--block" type="button" data-action="use-gps" id="gps-btn">
+              <i data-lucide="locate-fixed"></i><span id="gps-label">Usar mi ubicación</span>
+            </button>
+            <div class="divider-text"><span>o buscá una dirección</span></div>
+            <form class="search" id="address-form" role="search" autocomplete="off">
+              <label class="visually-hidden" for="address-input">Dirección o coordenadas</label>
+              <input class="input" type="search" id="address-input" placeholder="Barrio, ciudad o coordenadas (-25.35, -57.47)">
+              <button class="btn btn--primary btn--icon" type="submit" aria-label="Buscar dirección"><i data-lucide="search"></i></button>
+            </form>
+            <ul class="suggestions" id="address-suggestions" hidden></ul>
+          </div>
+
+          <div class="field" id="transfer-manual" hidden>
+            <label class="field__label" for="distance-select">Distancia al cliente</label>
+            <div class="select">
+              <select class="input" id="distance-select"></select>
+              <i data-lucide="chevron-down"></i>
+            </div>
+          </div>
+
+          <p class="form-error" id="location-error" role="alert" hidden></p>
+          <div class="result-card" id="location-result" hidden>
+            <i data-lucide="map-pin"></i>
+            <div>
+              <p class="result-card__meta" id="distance-text"></p>
+              <p class="result-card__value" id="transfer-display"></p>
+            </div>
+          </div>
+        </section>
+
+        <div class="quote-end">
+          <button class="btn btn--primary btn--lg btn--block" type="button" data-action="open-sheet">
+            <i data-lucide="receipt"></i><span>Ver mi presupuesto completo</span>
+          </button>
         </div>
       </div>
     </section>
 
-    <!-- Consejos -->
-    <section class="tips" aria-roledescription="carrusel" aria-labelledby="tips-title">
-      <h2 class="section-label" id="tips-title">Consejos para mantener tu vehículo</h2>
-      <div class="tips__viewport" id="tips-viewport">
-        <div class="tips__track" id="tips-track"></div>
+    <!-- ============================== COMPARAR PLANES ============================== -->
+    <section class="section" id="planes" aria-labelledby="compare-title">
+      <div class="container container--wide">
+        <header class="section-head">
+          <p class="eyebrow">Planes</p>
+          <h2 class="section-head__title" id="compare-title">Compará qué incluye cada plan</h2>
+          <p class="section-head__lead">Los precios se ajustan al tipo de vehículo que elegiste.</p>
+        </header>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Comparación de planes">
+          <table class="compare" id="compare-table"></table>
+        </div>
       </div>
-      <div class="tips__dots" id="tips-dots" role="tablist" aria-label="Elegir consejo"></div>
     </section>
 
-    <footer class="site-footer">
-      <p>© <span id="year"></span> ATTX Detailing™. Todos los derechos reservados.</p>
-      <p>Los precios son estimados y pueden variar según el estado del vehículo.</p>
-    </footer>
+    <!-- ============================== CONSEJOS ============================== -->
+    <section class="section">
+      <div class="container tips" aria-roledescription="carrusel" aria-labelledby="tips-title">
+        <header class="section-head">
+          <p class="eyebrow">Cuidado</p>
+          <h2 class="section-head__title" id="tips-title">Consejos para mantener tu vehículo</h2>
+        </header>
+        <div class="tips__viewport" id="tips-viewport">
+          <div class="tips__track" id="tips-track"></div>
+        </div>
+        <div class="tips__dots" id="tips-dots" role="tablist" aria-label="Elegir consejo"></div>
+      </div>
+    </section>
+
+    <!-- ============================== PREGUNTAS FRECUENTES ============================== -->
+    <section class="section" id="preguntas" aria-labelledby="faq-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Ayuda</p>
+          <h2 class="section-head__title" id="faq-title">Preguntas frecuentes</h2>
+        </header>
+        <div class="faq" id="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- ============================== CONTACTO ============================== -->
+    <section class="section" id="contacto" aria-labelledby="cta-title">
+      <div class="container container--wide">
+        <div class="cta">
+          <h2 class="cta__title" id="cta-title">¿Listo para que tu vehículo brille?</h2>
+          <p class="cta__lead">Escribinos y coordinamos el día y el horario. Si tenés dudas, te asesoramos.</p>
+          <div class="cta__actions" id="cta-contacts"></div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container container--wide site-footer__inner">
+      <img src="assets/img/logo.svg" alt="ATTX Detailing" width="96" height="56">
+      <p>© <span id="year"></span> ATTX Detailing™. Todos los derechos reservados.</p>
+      <p class="site-footer__note">Los precios son estimados y pueden variar según el estado del vehículo.</p>
+    </div>
+  </footer>
 
   <!-- ============================== RESUMEN FIJO ============================== -->
   <aside class="summary-bar" aria-label="Resumen del presupuesto">
-    <div class="container summary-bar__inner">
-      <div class="summary-bar__info">
-        <p class="summary-bar__label">Total estimado</p>
-        <p class="summary-bar__total" id="total-display" aria-live="polite">—</p>
-        <p class="summary-bar__detail" id="summary-detail"></p>
-      </div>
-      <div class="summary-bar__actions">
-        <button class="btn btn--ghost btn--icon" type="button" data-action="save-image" aria-label="Guardar como imagen" title="Guardar como imagen">
-          <i data-lucide="download"></i>
-        </button>
-        <button class="btn btn--light" type="button" data-action="print">
-          <i data-lucide="printer"></i><span>Imprimir</span>
-        </button>
-        <button class="btn btn--primary" type="button" data-action="copy">
-          <i data-lucide="copy"></i><span>Copiar</span>
-        </button>
-      </div>
+    <div class="container container--wide summary-bar__inner">
+      <button class="summary-bar__info" type="button" data-action="open-sheet" aria-label="Ver el detalle del presupuesto">
+        <span class="summary-bar__label">Total estimado <i data-lucide="chevron-up"></i></span>
+        <span class="summary-bar__total" id="total-display" aria-live="polite">—</span>
+        <span class="summary-bar__detail" id="summary-detail"></span>
+      </button>
+      <button class="btn btn--primary btn--lg summary-bar__cta" type="button" data-action="whatsapp"
+              aria-label="Enviar presupuesto por WhatsApp">
+        <i data-lucide="message-circle"></i><span><span class="hide-sm">Enviar por </span>WhatsApp</span>
+      </button>
     </div>
   </aside>
 
-  <!-- ============================== MODAL DE PLAN ============================== -->
+  <!-- ============================== DIÁLOGOS ============================== -->
   <dialog class="modal" id="plan-modal" aria-labelledby="modal-title">
     <div class="modal__head">
       <h2 class="modal__title" id="modal-title"></h2>
-      <button class="icon-btn" type="button" data-action="close-modal" aria-label="Cerrar">
-        <i data-lucide="x"></i>
-      </button>
+      <button class="icon-btn" type="button" data-action="close-dialog" aria-label="Cerrar"><i data-lucide="x"></i></button>
     </div>
     <div class="modal__body" id="modal-body"></div>
   </dialog>
 
+  <dialog class="modal" id="advisor-dialog" aria-labelledby="advisor-title">
+    <div class="modal__head">
+      <h2 class="modal__title" id="advisor-title">¿Qué plan me conviene?</h2>
+      <button class="icon-btn" type="button" data-action="close-dialog" aria-label="Cerrar"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal__body" id="advisor-body" aria-live="polite"></div>
+  </dialog>
+
+  <dialog class="modal modal--sheet" id="quote-sheet" aria-labelledby="sheet-title">
+    <div class="modal__head">
+      <h2 class="modal__title" id="sheet-title">Tu presupuesto</h2>
+      <button class="icon-btn" type="button" data-action="close-dialog" aria-label="Cerrar"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal__body">
+      <div id="sheet-body"></div>
+      <button class="btn btn--primary btn--lg btn--block" type="button" data-action="whatsapp">
+        <i data-lucide="message-circle"></i><span>Enviar por WhatsApp</span>
+      </button>
+      <div class="sheet-actions">
+        <button class="btn btn--ghost" type="button" data-action="copy"><i data-lucide="copy"></i><span>Copiar</span></button>
+        <button class="btn btn--ghost" type="button" data-action="print"><i data-lucide="printer"></i><span>Imprimir</span></button>
+        <button class="btn btn--ghost" type="button" data-action="save-image"><i data-lucide="download"></i><span>Imagen</span></button>
+        <button class="btn btn--ghost" type="button" data-action="share"><i data-lucide="share-2"></i><span>Compartir</span></button>
+      </div>
+      <button class="link-btn" type="button" data-action="reset-quote"><i data-lucide="rotate-ccw"></i>Empezar de nuevo</button>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="contact-dialog" aria-labelledby="contact-title">
+    <div class="modal__head">
+      <h2 class="modal__title" id="contact-title">¿Con quién querés hablar?</h2>
+      <button class="icon-btn" type="button" data-action="close-dialog" aria-label="Cerrar"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal__body">
+      <p class="modal__lead">Se abrirá WhatsApp con tu presupuesto ya escrito.</p>
+      <div class="drawer__list" id="contact-options"></div>
+    </div>
+  </dialog>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <noscript>
-    <p class="noscript">Para usar el cotizador necesitás habilitar JavaScript.</p>
-  </noscript>
+  <noscript><p class="noscript">Para usar el cotizador necesitás habilitar JavaScript.</p></noscript>
 </body>
 </html>
