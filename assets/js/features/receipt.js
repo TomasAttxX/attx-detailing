@@ -52,42 +52,67 @@ const RECEIPT_CSS = `
 
 const absolute = path => new URL(path, document.baseURI).href;
 
-/* Imagen para WhatsApp: tarjeta vertical con cabecera de marca y el color del plan. Solo flex (html2canvas). */
+/* Imagen para WhatsApp: misma paleta oscura que la web. Montos en Inter (alinea bien en html2canvas). Solo flex. */
 const IMAGE_CSS = `
-  .ri{width:540px;font-family:'Inter',system-ui,sans-serif;color:#0f1b2d;background:#ffffff;line-height:1.45;overflow:hidden;}
+  .ri{width:540px;font-family:'Inter',system-ui,sans-serif;color:#f4f7fc;background:#0b1525;line-height:1.45;overflow:hidden;}
   .ri *{box-sizing:border-box;margin:0;padding:0;}
-  .ri-head{position:relative;padding:30px 32px 74px;background:linear-gradient(140deg,#0b1525 0%,#13284a 55%,#1e3a63 100%);color:#fff;overflow:hidden;}
-  .ri-glow{position:absolute;right:-90px;top:-110px;width:300px;height:300px;border-radius:50%;background:radial-gradient(closest-side,rgba(106,156,240,.45),rgba(106,156,240,0));}
+  .ri svg{display:block;}
+  .ri-vehicle svg,.ri-plan-time svg,.ri-next svg{position:relative;top:3px;}
+  .ri-head{position:relative;padding:28px 28px 30px;background:linear-gradient(160deg,#101d33 0%,#0b1525 70%);border-bottom:1px solid rgba(255,255,255,.08);overflow:hidden;}
+  .ri-glow{position:absolute;right:-120px;top:-140px;width:340px;height:340px;border-radius:50%;background:radial-gradient(closest-side,rgba(74,127,212,.38),rgba(74,127,212,0));}
   .ri-row{position:relative;display:flex;justify-content:space-between;align-items:center;}
-  .ri-head img{width:92px;height:auto;display:block;}
-  .ri-ref{text-align:right;font-size:11px;line-height:1.6;color:rgba(255,255,255,.7);}
-  .ri-ref b{color:#fff;font-weight:600;}
-  .ri-title{position:relative;margin-top:26px;font-family:'Sora',sans-serif;font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.1;}
-  .ri-lead{position:relative;margin-top:6px;font-size:13px;color:rgba(255,255,255,.72);}
-  .ri-card{position:relative;margin:-50px 20px 0;padding:18px 20px;background:#fff;border-radius:18px;border:1px solid #e3e8f0;box-shadow:0 12px 30px rgba(15,33,64,.16);display:flex;align-items:center;gap:14px;}
-  .ri-dot{flex:none;width:44px;height:44px;border-radius:12px;display:block;text-align:center;line-height:38px;font-family:'Sora',sans-serif;font-weight:700;font-size:18px;color:#0b1525;}
-  .ri-card-main{flex:1;min-width:0;}
-  .ri-plan{font-family:'Sora',sans-serif;font-size:17px;font-weight:700;letter-spacing:-.01em;}
-  .ri-meta{margin-top:2px;font-size:12px;color:#5b6678;}
-  .ri-body{padding:22px 32px 8px;}
-  .ri-h{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#8090a6;margin-bottom:10px;}
-  .ri-line{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:11px 0;border-bottom:1px solid #edf0f5;font-size:13.5px;}
-  .ri-line span:first-child{color:#2a3547;}
-  .ri-line small{display:block;font-size:11.5px;color:#8090a6;}
-  .ri-line b{font-family:'Sora',sans-serif;font-weight:600;white-space:nowrap;color:#0f1b2d;}
-  .ri-total{margin:18px 0 0;padding:18px 20px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(120deg,#2f63b8,#4a7fd4);color:#fff;}
-  .ri-total span{line-height:28px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8);}
-  .ri-total b{position:relative;top:-5px;line-height:28px;font-family:'Sora',sans-serif;font-size:28px;font-weight:700;letter-spacing:-.03em;}
-  .ri-incl{margin-top:22px;padding:16px 18px;border-radius:14px;background:#f4f7fb;}
+  .ri-head img{width:88px;height:auto;display:block;}
+  .ri-ref{text-align:right;font-size:11.5px;line-height:1.6;color:#a9b6c9;}
+  .ri-ref b{color:#f4f7fc;font-weight:600;}
+  .ri-eyebrow{position:relative;margin-top:26px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#7ea8ec;}
+  .ri-title{position:relative;margin-top:6px;font-family:'Sora',sans-serif;font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1.15;}
+  .ri-vehicle{position:relative;display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:#a9b6c9;}
+  .ri-vehicle b{color:#f4f7fc;font-weight:600;}
+  .ri-body{padding:22px 28px 24px;}
+  .ri-h{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#75849a;margin-bottom:10px;}
+  .ri-plan{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:#101d33;border:1px solid var(--pc-border);}
+  .ri-plan-ic{flex:none;width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--pc-bg);}
+  .ri-plan-main{flex:1;}
+  .ri-plan-name{font-family:'Sora',sans-serif;font-size:17px;font-weight:700;letter-spacing:-.01em;}
+  .ri-plan-time{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:12.5px;color:#a9b6c9;}
+  .ri-list{margin-top:22px;}
+  .ri-line{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07);}
+  .ri-line-l{font-size:14px;color:#dbe3ef;}
+  .ri-line-l small{display:block;margin-top:1px;font-size:12px;color:#75849a;}
+  .ri-amt{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;color:#f4f7fc;}
+  .ri-total{margin-top:18px;padding:18px 20px;border-radius:16px;background:#15243d;border:1px solid rgba(74,127,212,.45);}
+  .ri-total-row{display:flex;justify-content:space-between;align-items:baseline;}
+  .ri-total-l{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#7ea8ec;}
+  .ri-total-v{font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#ffffff;}
+  .ri-total-meta{display:flex;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);font-size:12px;color:#a9b6c9;}
+  .ri-total-meta b{color:#f4f7fc;font-weight:600;}
+  .ri-incl{margin-top:22px;}
   .ri-cols{display:flex;gap:16px;}
   .ri-cols>div{flex:1;}
-  .ri-cols p{display:flex;gap:6px;padding:2px 0;font-size:11.5px;line-height:1.4;color:#3d4a5e;}
-  .ri-cols i{font-style:normal;font-weight:700;}
-  .ri-note{margin-top:16px;font-size:11px;line-height:1.55;color:#7a879a;text-align:center;}
-  .ri-foot{margin-top:18px;padding:18px 32px 22px;background:#0b1525;color:rgba(255,255,255,.75);display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:11.5px;line-height:1.6;}
-  .ri-foot b{color:#fff;font-weight:600;}
+  .ri-cols p{display:flex;gap:7px;padding:3px 0;font-size:12px;line-height:1.4;color:#c3cede;}
+  .ri-cols i{flex:none;font-style:normal;font-weight:700;}
+  .ri-next{display:flex;align-items:center;gap:12px;margin-top:22px;padding:14px 16px;border-radius:14px;background:rgba(37,211,102,.1);border:1px solid rgba(74,222,128,.35);font-size:13px;color:#dbe3ef;}
+  .ri-next b{color:#ffffff;font-weight:600;}
+  .ri-note{margin-top:14px;font-size:11.5px;line-height:1.55;color:#75849a;text-align:center;}
+  .ri-foot{padding:16px 28px 20px;background:#060c17;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:12px;line-height:1.6;color:#a9b6c9;}
+  .ri-foot b{color:#f4f7fc;font-weight:600;}
   .ri-foot-r{text-align:right;}
 `;
+
+const rgba = (hex, a) => {
+  const m = hex.replace('#', '').match(/^([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
+  return m ? `rgba(${parseInt(m[1], 16)}, ${parseInt(m[2], 16)}, ${parseInt(m[3], 16)}, ${a})` : hex;
+};
+
+/** Ícono Lucide como SVG con color fijo (html2canvas no resuelve currentColor). */
+function svgIcon(name, color, size = 20) {
+  const pascal = name.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase());
+  const node = window.lucide?.icons?.[pascal];
+  if (!node) return '';
+  const children = (Array.isArray(node[2]) ? node[2] : node).map(([tag, attrs]) =>
+    `<${tag} ${Object.entries(attrs).map(([k, v]) => `${k}="${v}"`).join(' ')}/>`).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${children}</svg>`;
+}
 
 const planColor = id => getComputedStyle(document.documentElement).getPropertyValue(`--plan-${id}`).trim() || '#6a9cf0';
 
@@ -113,41 +138,51 @@ function buildImageBody(logoSrc) {
   const col = list => `<div>${list.map(i => `<p><i style="color:${color}">✓</i><span>${escapeHTML(i)}</span></p>`).join('')}</div>`;
   const wa = catalog.contacts.filter(c => c.whatsapp);
   const ig = catalog.contacts.find(c => c.label.toLowerCase() === 'instagram');
+  const line = (label, amount, sub = '') =>
+    `<div class="ri-line"><div class="ri-line-l">${label}${sub ? `<small>${sub}</small>` : ''}</div><div class="ri-amt">${amount}</div></div>`;
 
   return `
-    <div class="ri">
+    <div class="ri" style="--pc-border:${rgba(color, 0.35)};--pc-bg:${rgba(color, 0.15)}">
       <div class="ri-head">
         <div class="ri-glow"></div>
         <div class="ri-row">
           <img src="${logoSrc}" alt="ATTX Detailing">
           <div class="ri-ref">N.º <b>${quoteRef(q)}</b><br>${formatDate()}</div>
         </div>
+        <p class="ri-eyebrow">Presupuesto de detailing</p>
         <h1 class="ri-title">Tu presupuesto</h1>
-        <p class="ri-lead">${escapeHTML(q.vehicleLabel)}${q.model ? ` · ${escapeHTML(q.model)}` : ''}</p>
-      </div>
-
-      <div class="ri-card">
-        <div class="ri-dot" style="background:${color}">${escapeHTML(q.plan.shortName.replace(/^Plan /, '').charAt(0))}</div>
-        <div class="ri-card-main">
-          <div class="ri-plan">${escapeHTML(q.plan.name)}</div>
-          <div class="ri-meta">Duración estimada: ${escapeHTML(q.plan.time)}</div>
-        </div>
+        <div class="ri-vehicle">${svgIcon(catalog.vehicles[q.vehicleId].icon, '#7ea8ec', 18)}<span><b>${escapeHTML(q.vehicleLabel)}</b>${q.model ? ` · ${escapeHTML(q.model)}` : ''}</span></div>
       </div>
 
       <div class="ri-body">
-        <div class="ri-h">Detalle</div>
-        <div class="ri-line"><span>${escapeHTML(q.plan.name)}</span><b>${formatGs(q.base)}</b></div>
-        ${q.extras.map(e => `<div class="ri-line"><span>${escapeHTML(e.label)}</span><b>${formatGs(e.price)}</b></div>`).join('')}
-        ${hasTransfer ? `<div class="ri-line"><span>Traslado a domicilio${km ? `<small>${km}</small>` : ''}</span><b>${transferValue}</b></div>` : ''}
+        <div class="ri-h">Servicio elegido</div>
+        <div class="ri-plan">
+          <div class="ri-plan-ic">${svgIcon(q.plan.icon, color, 22)}</div>
+          <div class="ri-plan-main">
+            <div class="ri-plan-name">${escapeHTML(q.plan.name)}</div>
+            <div class="ri-plan-time">${svgIcon('clock', '#a9b6c9', 13)}<span>Duración estimada: ${escapeHTML(q.plan.time)}</span></div>
+          </div>
+        </div>
 
-        <div class="ri-total"><span>Total estimado</span><b>${formatGs(q.total)}</b></div>
+        <div class="ri-list">
+          <div class="ri-h">Detalle</div>
+          ${line(escapeHTML(q.plan.name), formatGs(q.base))}
+          ${q.extras.map(e => line(escapeHTML(e.label), formatGs(e.price))).join('')}
+          ${hasTransfer ? line('Traslado a domicilio', transferValue, km) : ''}
+        </div>
+
+        <div class="ri-total">
+          <div class="ri-total-row"><span class="ri-total-l">Total estimado</span><span class="ri-total-v">${formatGs(q.total)}</span></div>
+          <div class="ri-total-meta"><span>Válido hasta <b>${lastDayOfMonth()}</b></span><span>${q.extras.length ? `${q.extras.length} ${q.extras.length === 1 ? 'extra' : 'extras'}` : 'Sin extras'}${hasTransfer ? ' · a domicilio' : ''}</span></div>
+        </div>
 
         <div class="ri-incl">
-          <div class="ri-h">Incluye</div>
+          <div class="ri-h">Qué incluye tu plan</div>
           <div class="ri-cols">${col(items.slice(0, half))}${col(items.slice(half))}</div>
         </div>
 
-        <p class="ri-note">Precio estimado, sujeto al estado del vehículo · Válido hasta el ${lastDayOfMonth()}</p>
+        <div class="ri-next">${svgIcon('message-circle', '#4ade80', 20)}<span><b>Próximo paso:</b> escribinos por WhatsApp y coordinamos día y horario.</span></div>
+        <p class="ri-note">Precio estimado, puede variar según el estado del vehículo.</p>
       </div>
 
       <div class="ri-foot">
@@ -311,13 +346,13 @@ async function saveImage() {
   try {
     if (!window.html2canvas) await loadScript(absolute('assets/vendor/html2canvas-1.4.1.min.js'));
     host = document.createElement('div');
-    host.style.cssText = 'position:fixed;left:-10000px;top:0;width:540px;background:#ffffff;';
+    host.style.cssText = 'position:fixed;left:-10000px;top:0;width:540px;background:#0b1525;';
     host.innerHTML = `<style>${IMAGE_CSS}</style>${buildImageBody(await logoWhiteURI())}`;
     document.body.appendChild(host);
     if (document.fonts?.ready) await document.fonts.ready;
     await Promise.all($$('img', host).map(img => img.complete ? null : new Promise(r => { img.onload = img.onerror = r; })));
 
-    const canvas = await window.html2canvas($('.ri', host), { scale: 2, useCORS: true, backgroundColor: '#ffffff', logging: false });
+    const canvas = await window.html2canvas($('.ri', host), { scale: 2, useCORS: true, backgroundColor: '#0b1525', logging: false });
     const slug = (state.model.trim() || state.vehicle).toLowerCase().replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '');
     const name = `presupuesto-attx-${slug || 'vehiculo'}.jpg`;
     const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.92));

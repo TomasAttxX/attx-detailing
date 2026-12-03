@@ -43,7 +43,7 @@
       var skip = /nointro/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!skip) {
         h.classList.add('has-intro');
-        setTimeout(function () { h.classList.remove('has-intro'); }, 9000);   // seguro por si algo falla
+        setTimeout(function () { h.classList.remove('has-intro'); }, 5000);   // seguro por si algo falla
       }
     })();
   </script>
@@ -153,6 +153,7 @@
     <!-- ============================== HERO ============================== -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__glow" aria-hidden="true"></div>
+      <canvas class="hero__bubbles" id="hero-bubbles" aria-hidden="true"></canvas>
       <div class="container hero__inner">
         <p class="eyebrow">Detailing automotriz</p>
         <h1 class="hero__title" id="hero-title">
@@ -174,6 +175,9 @@
         </ul>
       </div>
     </section>
+
+    <!-- Cinta de servicios -->
+    <div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee-track"></div></div>
 
     <!-- ============================== CÓMO FUNCIONA ============================== -->
     <section class="section" aria-labelledby="how-title">

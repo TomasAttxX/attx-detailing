@@ -12,12 +12,12 @@ html.has-intro .splash { display: grid; place-items: center; position: fixed; in
 .splash__logo-wrap { width: min(62vw, 260px); line-height: 0; will-change: transform; }
 .splash__logo {
   width: 100%; height: auto;
-  animation: splash-logo 1.5s cubic-bezier(.2, .7, .2, 1) both;
+  animation: splash-logo .9s cubic-bezier(.2, .7, .2, 1) both;
 }
 .splash__line {
   width: min(40vw, 160px); height: 2px; border-radius: 2px;
   background: linear-gradient(90deg, transparent, var(--brand-light), transparent);
-  transform-origin: center; animation: splash-line 1.4s .5s cubic-bezier(.2, .7, .2, 1) both;
+  transform-origin: center; animation: splash-line .8s .25s cubic-bezier(.2, .7, .2, 1) both;
 }
 @keyframes splash-logo {
   0%   { opacity: 0; transform: scale(.82); filter: blur(10px) brightness(1.6); }
@@ -120,6 +120,56 @@ html.js.js-ready .reveal.is-in { opacity: 1; transform: none; }
 .faq__item:hover { transform: translateX(3px); }
 
 .toast { transition: opacity .3s var(--ease), transform .4s cubic-bezier(.3, 1.4, .5, 1); }
+
+/* 7. Efectos extra ---------------------------------------------------------- */
+/* Titular palabra por palabra */
+html.js .hero__inner > .hero__title[data-split] { animation: none; }
+.hero__title .w { display: inline-block; animation: word-in .8s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(.12s + var(--wi) * 55ms); }
+html.has-intro:not(.intro-go) .hero__title .w { animation: none; opacity: 0; }
+@keyframes word-in { from { opacity: 0; transform: translateY(.45em) rotate(2deg); filter: blur(8px); } }
+
+/* Burbujas de espuma */
+.hero__bubbles { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; opacity: .9;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 25%, #000 80%, transparent 100%);
+          mask-image: linear-gradient(180deg, transparent 0%, #000 25%, #000 80%, transparent 100%); }
+
+/* Cinta de servicios */
+.marquee { position: relative; overflow: hidden; padding-block: var(--sp-4); border-block: 1px solid var(--border);
+  background: linear-gradient(90deg, rgba(74,127,212,.06), rgba(217,171,120,.05));
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.marquee__track { display: flex; align-items: center; gap: var(--sp-5); width: max-content; animation: marquee 48s linear infinite; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+.marquee__item { font-size: var(--fs-sm); font-weight: 500; color: var(--text-muted); white-space: nowrap; }
+.marquee__sep { color: var(--plan-premium); font-size: 12px; }
+@keyframes marquee { to { transform: translateX(calc(-50% - var(--sp-5) / 2)); } }
+
+/* Pasos que se encienden */
+.how__step .how__icon, .how__step .how__num { transition: box-shadow .5s var(--ease), background-color .5s var(--ease), opacity .5s var(--ease), transform .5s cubic-bezier(.3,1.5,.5,1); }
+.how__step.is-lit { border-color: rgba(74, 127, 212, 0.4); }
+.how__step.is-lit .how__icon { background: rgba(74, 127, 212, 0.28); box-shadow: 0 0 0 6px rgba(74, 127, 212, 0.12), 0 0 24px rgba(74, 127, 212, 0.45); transform: scale(1.08); }
+.how__step.is-lit .how__num { opacity: 1; }
+
+/* Inclinación 3D en tarjetas */
+.plan-card.is-tilting, .cm-panel.is-tilting {
+  transform: perspective(700px) rotateX(var(--rx, 0)) rotateY(var(--ry, 0)) translateY(-3px);
+  transition: transform .08s linear, border-color .3s var(--ease), box-shadow .3s var(--ease);
+}
+.plan-card::after, .cm-panel::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: radial-gradient(220px circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.12), transparent 65%); transition: opacity .3s; }
+.cm-panel { position: relative; }
+.plan-card.is-tilting::after, .cm-panel.is-tilting::after { opacity: 1; }
+
+/* Botones magnéticos */
+.hero__actions .btn, .cta__actions .btn, .quote-end .btn { transition: translate .25s cubic-bezier(.2,.7,.2,1), transform .2s var(--ease), box-shadow .25s var(--ease), background-color .2s var(--ease); }
+
+/* Destellos */
+.spark { position: fixed; z-index: 500; width: 6px; height: 6px; border-radius: 50%; pointer-events: none; box-shadow: 0 0 8px currentColor; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+  .hero__bubbles { display: none; }
+}
 
 /* 6. Reducir movimiento ----------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
