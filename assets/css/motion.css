@@ -133,17 +133,6 @@ html.has-intro:not(.intro-go) .hero__title .w { animation: none; opacity: 0; }
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 25%, #000 80%, transparent 100%);
           mask-image: linear-gradient(180deg, transparent 0%, #000 25%, #000 80%, transparent 100%); }
 
-/* Cinta de servicios */
-.marquee { position: relative; overflow: hidden; padding-block: var(--sp-4); border-block: 1px solid var(--border);
-  background: linear-gradient(90deg, rgba(74,127,212,.06), rgba(217,171,120,.05));
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-          mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-.marquee__track { display: flex; align-items: center; gap: var(--sp-5); width: max-content; animation: marquee 48s linear infinite; }
-.marquee:hover .marquee__track { animation-play-state: paused; }
-.marquee__item { font-size: var(--fs-sm); font-weight: 500; color: var(--text-muted); white-space: nowrap; }
-.marquee__sep { color: var(--plan-premium); font-size: 12px; }
-@keyframes marquee { to { transform: translateX(calc(-50% - var(--sp-5) / 2)); } }
-
 /* Pasos que se encienden */
 .how__step .how__icon, .how__step .how__num { transition: box-shadow .5s var(--ease), background-color .5s var(--ease), opacity .5s var(--ease), transform .5s cubic-bezier(.3,1.5,.5,1); }
 .how__step.is-lit { border-color: rgba(74, 127, 212, 0.4); }
@@ -167,7 +156,6 @@ html.has-intro:not(.intro-go) .hero__title .w { animation: none; opacity: 0; }
 .spark { position: fixed; z-index: 500; width: 6px; height: 6px; border-radius: 50%; pointer-events: none; box-shadow: 0 0 8px currentColor; }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee__track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
   .hero__bubbles { display: none; }
 }
 

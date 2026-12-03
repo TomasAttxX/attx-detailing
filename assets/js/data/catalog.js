@@ -118,8 +118,10 @@ export const catalog = {
     },
   },
 
-  // Plan seleccionado al abrir la página
-  defaultPlan: 'detallado',
+  // Sin plan elegido al abrir: la barra de total aparece recién cuando la persona elige uno
+  defaultPlan: null,
+  // Plan que se muestra centrado en el carrusel cuando todavía no hay ninguno elegido
+  featuredPlan: 'detallado',
 
   extraGroups: [
     { id: 'exterior', label: 'Protección exterior', icon: 'shield' },

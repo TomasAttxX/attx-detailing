@@ -2,7 +2,6 @@
    pasos que se iluminan, tarjetas con inclinación 3D, botones magnéticos y destellos.
    Todo se omite con "reducir movimiento". */
 import { $, $$, escapeHTML, REDUCED_MOTION } from '../core/dom.js';
-import { catalog } from '../data/catalog.js';
 
 const FINE_POINTER = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -21,20 +20,6 @@ function splitHeroTitle() {
   }).join('');
 }
 
-/** Cinta infinita con servicios reales del catálogo. */
-function buildMarquee() {
-  const track = $('#marquee-track');
-  if (!track) return;
-  const items = new Set();
-  Object.values(catalog.plans).forEach(p => p.benefits.forEach(b => b.items.forEach(item => {
-    if (item.length <= 34) items.add(item.replace(/\s*\(.*\)$/, ''));
-  })));
-  catalog.extras.forEach(e => e.shortName && e.shortName.length <= 34 && items.add(e.shortName));
-  const list = [...items].slice(0, 14);
-  const row = list.map(t => `<span class="marquee__item">${escapeHTML(t)}</span><span class="marquee__sep" aria-hidden="true">✦</span>`).join('');
-  track.innerHTML = row + row;   // duplicado para el bucle sin cortes
-}
-
 /** Burbujas de espuma que suben suavemente en el hero. */
 function bubbles() {
   const hero = $('.hero');
@@ -45,8 +30,8 @@ function bubbles() {
   const count = window.innerWidth < 640 ? 16 : 28;
   const make = (anyY = true) => ({
     x: Math.random(), y: anyY ? Math.random() : 1.08,
-    r: 3 + Math.random() * 14, s: 0.00025 + Math.random() * 0.0006,
-    a: Math.random() * Math.PI * 2, wob: 0.0006 + Math.random() * 0.0012, o: 0.25 + Math.random() * 0.45,
+    r: 3 + Math.random() * 14, s: 0.00007 + Math.random() * 0.00016,
+    a: Math.random() * Math.PI * 2, wob: 0.0005 + Math.random() * 0.001, o: 0.25 + Math.random() * 0.45,
   });
   const list = Array.from({ length: count }, () => make());
 
@@ -59,7 +44,7 @@ function bubbles() {
   const draw = () => {
     ctx.clearRect(0, 0, w, h);
     list.forEach((b, i) => {
-      b.y -= b.s; b.a += 0.02;
+      b.y -= b.s; b.a += 0.007;
       if (b.y < -0.08) list[i] = make(false);
       const x = (b.x + Math.sin(b.a) * b.wob * 40) * w, y = b.y * h;
       const g = ctx.createRadialGradient(x - b.r * 0.35, y - b.r * 0.35, b.r * 0.1, x, y, b.r);
@@ -142,7 +127,6 @@ function sparkles() {
 }
 
 export function initFx() {
-  buildMarquee();
   if (REDUCED_MOTION) return;
   splitHeroTitle();
   bubbles();

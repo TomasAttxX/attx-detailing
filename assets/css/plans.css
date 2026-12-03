@@ -131,3 +131,7 @@
 
 .plan-card__tagline { font-size: var(--fs-xs); color: var(--text-muted); line-height: 1.35; }
 .plan-detail__best { margin-bottom: var(--sp-4); font-size: var(--fs-sm); color: var(--text-muted); }
+
+/* Detalle vacío: todavía no hay plan elegido */
+.plan-detail__empty { display: flex; align-items: center; justify-content: center; gap: var(--sp-2); text-align: center; font-size: var(--fs-sm); color: var(--text-muted); }
+.plan-detail__empty .lucide { width: 18px; height: 18px; flex: none; color: var(--brand-light); }

@@ -58,12 +58,12 @@ export function initPlans() {
   subscribe(render);
   render(state);
   refreshIcons();
-  requestAnimationFrame(() => Carousel.init(() => state.plan, PLAN_IDS.length));
+  requestAnimationFrame(() => Carousel.init(() => state.plan || catalog.featuredPlan, PLAN_IDS.length));
 }
 
 function render(s) {
   const track = $('#plans-track');
-  track.classList.add('has-selection');
+  track.classList.toggle('has-selection', !!s.plan);
   $$('.plan-card', track).forEach(card => card.setAttribute('aria-checked', card.dataset.plan === s.plan));
   $$('.plan-card[data-main]', track).forEach(card => { card.tabIndex = card.dataset.plan === s.plan ? 0 : -1; });
 
@@ -73,8 +73,9 @@ function render(s) {
     });
     lastVehicle = s.vehicle;
   }
-  if (s.plan !== lastPlan) {
-    renderDetail(s.plan, lastPlan !== null);
+  if (s.plan !== lastPlan || !s.plan && !$('#plan-detail').innerHTML.trim()) {
+    if (s.plan) renderDetail(s.plan, lastPlan !== null);
+    else $('#plan-detail').innerHTML = `<p class="plan-detail__empty">${icon('mouse-pointer-click')}Tocá un plan para ver qué incluye y sumarlo a tu presupuesto.</p>`;
     lastPlan = s.plan;
   }
 }

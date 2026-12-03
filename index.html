@@ -157,7 +157,7 @@
       <div class="container hero__inner">
         <p class="eyebrow">Detailing automotriz</p>
         <h1 class="hero__title" id="hero-title">
-          Sabé cuánto cuesta el detailing de tu vehículo, <span class="text-gradient">en segundos</span>
+          Cotizá el detailing de tu vehículo <span class="text-gradient">en segundos</span>
         </h1>
         <p class="hero__lead">
           Elegí tu plan, sumá extras y calculá el traslado a domicilio. Armá tu presupuesto
@@ -175,9 +175,6 @@
         </ul>
       </div>
     </section>
-
-    <!-- Cinta de servicios -->
-    <div class="marquee" aria-hidden="true"><div class="marquee__track" id="marquee-track"></div></div>
 
     <!-- ============================== CÓMO FUNCIONA ============================== -->
     <section class="section" aria-labelledby="how-title">
@@ -209,7 +206,6 @@
             <label class="field__label" for="vehicle-model">Modelo <span class="field__optional">(opcional)</span></label>
             <input class="input" type="text" id="vehicle-model" placeholder="Ej: Hyundai HB20" autocomplete="off" maxlength="60">
           </div>
-          <button class="step__next" type="button" data-action="goto-step" data-step="paso-plan">Siguiente: elegí tu plan<i data-lucide="arrow-down"></i></button>
         </section>
 
         <!-- Paso 2 · Plan -->
@@ -230,7 +226,6 @@
           </div>
           <article class="plan-detail" id="plan-detail" aria-live="polite"></article>
           <a class="step__link" href="#planes"><i data-lucide="columns"></i>Comparar todos los planes</a>
-          <button class="step__next" type="button" data-action="goto-step" data-step="paso-extras">Siguiente: sumá extras<i data-lucide="arrow-down"></i></button>
         </section>
 
         <!-- Paso 3 · Extras -->
@@ -238,7 +233,6 @@
           <h3 class="step__title" id="step-extras"><span class="step__num">3</span>Personalizá tu servicio</h3>
           <div class="notice" id="extras-notice" hidden></div>
           <div id="extras-list"></div>
-          <button class="step__next" type="button" data-action="goto-step" data-step="paso-traslado">Siguiente: traslado a domicilio<i data-lucide="arrow-down"></i></button>
         </section>
 
         <!-- Paso 4 · Traslado -->
@@ -338,10 +332,27 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container container--wide site-footer__inner">
-      <img src="assets/img/logo.svg" alt="ATTX Detailing" width="96" height="56">
-      <p>© <span id="year"></span> ATTX Detailing™. Todos los derechos reservados.</p>
-      <p class="site-footer__note">Los precios son estimados y pueden variar según el estado del vehículo.</p>
+    <div class="container container--wide">
+      <div class="site-footer__grid">
+        <div class="site-footer__brand">
+          <img src="assets/img/logo.svg" alt="ATTX Detailing" width="96" height="56">
+          <p>Detailing automotriz con servicio a domicilio. Armá tu presupuesto en segundos y reservá por WhatsApp.</p>
+        </div>
+        <nav class="site-footer__col" aria-label="Enlaces del sitio">
+          <h2>Explorá</h2>
+          <a href="#cotizador">Cotizador</a>
+          <a href="#planes">Comparar planes</a>
+          <a href="#preguntas">Preguntas frecuentes</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+        <div class="site-footer__col" id="footer-contacts">
+          <h2>Contacto</h2>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <p>© <span id="year"></span> ATTX Detailing™. Todos los derechos reservados.</p>
+        <p class="site-footer__note">Los precios son estimados y pueden variar según el estado del vehículo.</p>
+      </div>
     </div>
   </footer>
   </div>

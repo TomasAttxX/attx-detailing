@@ -3,6 +3,7 @@ import { catalog } from '../data/catalog.js';
 
 /** ¿El plan actual admite extras? */
 export function extrasAllowed(s) {
+  if (!s.plan) return false;
   if (s.plan === 'interior') return false;
   if (s.plan === 'express') return s.override;
   return true;
@@ -13,8 +14,8 @@ export const extraLabel = (extra, s) => extra.unitPrice ? `${extra.shortName} ×
 
 /** Única fuente de verdad para totales: la usan resumen, copiar, imprimir, imagen y WhatsApp. */
 export function computeQuote(s) {
-  const plan = catalog.plans[s.plan];
-  const base = plan.prices[s.vehicle];
+  const plan = s.plan ? catalog.plans[s.plan] : null;
+  const base = plan ? plan.prices[s.vehicle] : 0;
   const extras = extrasAllowed(s)
     ? catalog.extras.filter(e => s.extras.has(e.id)).map(e => ({ id: e.id, label: extraLabel(e, s), price: extraPrice(e, s) }))
     : [];
@@ -23,6 +24,7 @@ export function computeQuote(s) {
 
   return {
     planId: s.plan,
+    hasPlan: !!plan,
     plan,
     vehicleId: s.vehicle,
     vehicleLabel: catalog.vehicles[s.vehicle].label,
