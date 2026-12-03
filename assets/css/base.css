@@ -78,18 +78,18 @@ a { color: inherit; }
 .skip-link:focus { top: var(--sp-2); }
 
 .eyebrow {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: var(--fs-xs);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--brand-light);
 }
 
 .section-label {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: var(--fs-xs);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--text-subtle);

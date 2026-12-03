@@ -5,8 +5,8 @@ import { $ } from '../core/dom.js';
 const html = document.documentElement;
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 
-const HOLD_MS = 2200;          // tiempo del logo antes del zoom out
-const OUTRO_MS = 1150;
+const HOLD_MS = 1050;          // tiempo del logo antes del zoom out
+const OUTRO_MS = 780;
 
 function finish(splash, animations = []) {
   html.classList.add('intro-go', 'intro-done');
@@ -44,7 +44,7 @@ async function outro(splash) {
       { duration: 350, easing: 'ease', fill: 'forwards' }),
     // zoom out: la página empieza "cerca" y se aleja hasta su tamaño normal
     page.animate([{ opacity: 0, transform: 'scale(1.18)' }, { opacity: 1, transform: 'scale(1)' }],
-      { duration: OUTRO_MS + 250, easing: reveal, fill: 'both' }),
+      { duration: OUTRO_MS + 180, easing: reveal, fill: 'both' }),
     topbar.animate([{ opacity: 0 }, { opacity: 1 }],
       { duration: 600, delay: OUTRO_MS * 0.5, easing: 'ease', fill: 'both' }),
   ];

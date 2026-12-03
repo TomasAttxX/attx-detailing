@@ -14,6 +14,7 @@ import { initVehicle } from './features/vehicle.js';
 import { initPlans } from './features/plans.js';
 import { initExtras } from './features/extras.js';
 import { initTransfer } from './features/transfer.js';
+import { initStepNav } from './features/stepnav.js';
 import { initCompare } from './features/compare.js';
 import { initAdvisor } from './features/advisor.js';
 import { initSummary } from './features/summary.js';
@@ -21,6 +22,7 @@ import { initShare } from './features/share.js';
 import { initReceipt } from './features/receipt.js';
 import { initReveal, initScrollEffects, initSpotlight } from './components/motion.js';
 import { runIntro } from './components/intro.js';
+import { initFx } from './components/fx.js';
 
 /** Navegación con flechas en los grupos de radio (vehículo y planes). */
 function bindRadioKeys() {
@@ -59,6 +61,7 @@ function init() {
   initPlans();
   initExtras();
   initTransfer();
+  initStepNav();
   initCompare();
   initAdvisor();
   initSummary();
@@ -73,6 +76,7 @@ function init() {
   initReveal();
   initScrollEffects();
   initSpotlight();
+  initFx();
   runIntro();
   $('#drawer').addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) $('[data-action="close-drawer"]').click(); });
 }

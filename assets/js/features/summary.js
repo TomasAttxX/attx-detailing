@@ -2,7 +2,7 @@
 import { $, icon, escapeHTML, refreshIcons, REDUCED_MOTION } from '../core/dom.js';
 import { registerActions } from '../core/actions.js';
 import { formatGs, lastDayOfMonth } from '../core/format.js';
-import { state, subscribe, reset } from '../core/state.js';
+import { state, subscribe, reset, snapshot, restore } from '../core/state.js';
 import { computeQuote } from '../core/pricing.js';
 import { openDialog } from '../components/dialog.js';
 import { toast } from '../components/toast.js';
@@ -62,11 +62,21 @@ export function initSummary() {
   registerActions({
     'open-sheet': () => { renderSheet(computeQuote(state)); openDialog($('#quote-sheet')); },
     'reset-quote': () => {
+      const before = snapshot();
+      const fields = { model: $('#vehicle-model').value, address: $('#address-input').value };
       reset();
       $('#vehicle-model').value = '';
       $('#address-input').value = '';
       $('#quote-sheet').close();
-      toast('Presupuesto reiniciado');
+      toast('Presupuesto reiniciado', {
+        label: 'Deshacer',
+        onClick: () => {
+          restore(before);
+          $('#vehicle-model').value = fields.model;
+          $('#address-input').value = fields.address;
+          toast('Presupuesto recuperado');
+        },
+      });
     },
   });
 

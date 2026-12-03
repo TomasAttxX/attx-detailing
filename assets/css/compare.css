@@ -22,7 +22,7 @@
   background: var(--surface);
 }
 .compare thead td, .compare thead th { vertical-align: bottom; padding-block: var(--sp-5) var(--sp-4); }
-.compare__vehicle { font-family: var(--font-display); font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-subtle); }
+.compare__vehicle { font-family: var(--font-body); font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-subtle); }
 
 .compare thead th { font-weight: 400; }
 .compare__plan { display: block; font-family: var(--font-display); font-size: var(--fs-sm); font-weight: 700; color: var(--plan); }
@@ -33,9 +33,9 @@
 .compare__group th {
   padding: var(--sp-2) var(--sp-4);
   text-align: left;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: var(--fs-xs);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-subtle);
@@ -46,7 +46,7 @@
 .compare .is-selected { background: color-mix(in srgb, var(--plan, var(--brand)) 8%, transparent); }
 .compare thead th.is-selected { box-shadow: inset 0 3px 0 var(--plan); }
 .compare tfoot th, .compare tfoot td { border-bottom: 0; padding-block: var(--sp-4); }
-.compare tfoot th { font-family: var(--font-display); font-weight: 600; color: var(--text); }
+.compare tfoot th { font-family: var(--font-body); font-weight: 600; color: var(--text); }
 .compare tbody tr:last-child th, .compare tbody tr:last-child td { border-bottom: 1px solid var(--border); }
 
 /* Comparación en móvil: pestañas por plan + ficha ------------------------- */
@@ -57,7 +57,7 @@
   padding: var(--sp-3) var(--sp-1);
   border: 1px solid var(--border); border-radius: var(--r-md);
   background: var(--surface); color: var(--text-muted);
-  font-family: var(--font-display); cursor: pointer;
+  font-family: var(--font-body); cursor: pointer;
   transition: transform .2s var(--ease), border-color .2s var(--ease), background-color .2s var(--ease);
 }
 .cm-tab__name { font-size: var(--fs-xs); font-weight: 700; color: var(--plan); line-height: 1.2; text-align: center; }
@@ -90,7 +90,7 @@
 .cm-price span { font-size: var(--fs-xs); font-weight: 500; color: var(--text-subtle); }
 .cm-best { margin-top: var(--sp-3); font-size: var(--fs-sm); line-height: 1.5; color: var(--text-muted); }
 .cm-group { margin-top: var(--sp-4); }
-.cm-group h4 { font-family: var(--font-display); font-size: var(--fs-xs); letter-spacing: .1em; text-transform: uppercase; color: var(--text-subtle); margin-bottom: var(--sp-2); }
+.cm-group h4 { font-family: var(--font-body); font-size: var(--fs-xs); letter-spacing: .1em; text-transform: uppercase; color: var(--text-subtle); margin-bottom: var(--sp-2); }
 .cm-group ul, .cm-missing ul { display: grid; gap: var(--sp-2); list-style: none; padding: 0; }
 .cm-group li, .cm-missing li { display: flex; gap: var(--sp-2); align-items: flex-start; font-size: var(--fs-sm); line-height: 1.4; }
 .cm-group li { animation: item-in .4s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 35ms); }

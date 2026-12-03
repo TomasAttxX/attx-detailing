@@ -53,6 +53,15 @@ export function update(mutator = () => {}) {
   listeners.forEach(fn => fn(state));
 }
 
+/** Copia del estado para poder deshacer. */
+export function snapshot() {
+  return { ...state, extras: new Set(state.extras), transfer: { ...state.transfer } };
+}
+
+export function restore(snap) {
+  update(s => Object.assign(s, snap, { extras: new Set(snap.extras), transfer: { ...snap.transfer } }));
+}
+
 export function reset() {
   update(s => Object.assign(s, defaults()));
 }
