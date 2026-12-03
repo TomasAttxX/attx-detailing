@@ -14,6 +14,7 @@ import { initVehicle } from './features/vehicle.js';
 import { initPlans } from './features/plans.js';
 import { initExtras } from './features/extras.js';
 import { initTransfer } from './features/transfer.js';
+import { initStepNav } from './features/stepnav.js';
 import { initCompare } from './features/compare.js';
 import { initAdvisor } from './features/advisor.js';
 import { initSummary } from './features/summary.js';
@@ -59,6 +60,7 @@ function init() {
   initPlans();
   initExtras();
   initTransfer();
+  initStepNav();
   initCompare();
   initAdvisor();
   initSummary();

@@ -195,8 +195,10 @@
           <p class="section-head__lead">El total se actualiza al instante y queda guardado en tu dispositivo.</p>
         </header>
 
+        <nav class="stepnav" id="stepnav" aria-label="Pasos del presupuesto"></nav>
+
         <!-- Paso 1 · Vehículo -->
-        <section class="step" data-reveal aria-labelledby="step-vehicle">
+        <section class="step" data-reveal id="paso-vehiculo" aria-labelledby="step-vehicle">
           <h3 class="step__title" id="step-vehicle"><span class="step__num">1</span>Tu vehículo</h3>
           <div class="segmented" role="radiogroup" aria-label="Tipo de vehículo" id="vehicle-toggle"></div>
           <div class="field">
@@ -225,16 +227,16 @@
         </section>
 
         <!-- Paso 3 · Extras -->
-        <section class="step" data-reveal aria-labelledby="step-extras">
+        <section class="step" data-reveal id="paso-extras" aria-labelledby="step-extras">
           <h3 class="step__title" id="step-extras"><span class="step__num">3</span>Personalizá tu servicio</h3>
           <div class="notice" id="extras-notice" hidden></div>
           <div id="extras-list"></div>
         </section>
 
         <!-- Paso 4 · Traslado -->
-        <section class="step" data-reveal aria-labelledby="step-transfer">
+        <section class="step" data-reveal id="paso-traslado" aria-labelledby="step-transfer">
           <h3 class="step__title" id="step-transfer"><span class="step__num">4</span>Traslado a domicilio</h3>
-          <p class="step__hint">Calculamos el costo según la distancia desde nuestro punto de partida. Hasta 1 km no tiene costo.</p>
+          <p class="step__hint">Calculamos el costo según la distancia desde nuestro punto de partida. Hasta 1 km no tiene costo. El traslado se suma al total recién cuando indicás tu ubicación.</p>
 
           <div id="transfer-auto">
             <button class="btn btn--secondary btn--block" type="button" data-action="use-gps" id="gps-btn">
