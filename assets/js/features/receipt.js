@@ -1,42 +1,53 @@
-/* Comprobante: misma plantilla para imprimir y para guardar como imagen */
+/* Comprobante: una sola plantilla limpia para imprimir (A4) y para guardar como imagen */
 import { $, $$, escapeHTML, loadScript } from '../core/dom.js';
 import { registerActions } from '../core/actions.js';
-import { formatGs, lastDayOfMonth } from '../core/format.js';
+import { formatGs, formatDate, formatPhone, lastDayOfMonth } from '../core/format.js';
 import { state } from '../core/state.js';
-import { computeQuote } from '../core/pricing.js';
+import { computeQuote, quoteRef } from '../core/pricing.js';
+import { catalog } from '../data/catalog.js';
 import { toast } from '../components/toast.js';
 
+/* Solo flex/tabla: html2canvas no soporta bien CSS grid. */
 const RECEIPT_CSS = `
-  .rc{font-family:'Inter',system-ui,sans-serif;color:#111827;max-width:560px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.10);}
+  .rc{font-family:'Inter',system-ui,sans-serif;color:#1a2233;background:#fff;max-width:640px;margin:0 auto;padding:40px 44px 32px;border-radius:16px;box-shadow:0 6px 30px rgba(15,33,64,.10);line-height:1.5;}
   .rc *{box-sizing:border-box;margin:0;padding:0;}
-  .rc-head{background:linear-gradient(135deg,#060c17,#0f2140);padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:#fff;}
-  .rc-head img{width:84px;height:auto;}
-  .rc-head-r{text-align:right;}
-  .rc-kicker{font-family:'Sora',sans-serif;font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.6);}
-  .rc-title{font-family:'Sora',sans-serif;font-size:16px;font-weight:700;margin-top:2px;}
-  .rc-body{padding:22px 24px;}
-  .rc-meta{display:flex;justify-content:space-between;gap:16px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid #eef0f3;}
-  .rc-label{font-size:10px;font-weight:700;color:#8a94a6;text-transform:uppercase;letter-spacing:.1em;margin-bottom:3px;}
-  .rc-value{font-size:13px;font-weight:700;color:#111827;}
-  .rc-plan{border:1.5px solid #1e3a63;border-radius:12px;padding:16px;margin-bottom:16px;background:#f7f9fd;}
-  .rc-plan-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px;}
-  .rc-plan-name{font-family:'Sora',sans-serif;font-size:15px;font-weight:700;}
-  .rc-plan-time{font-size:11px;color:#6b7280;margin-top:2px;}
-  .rc-plan-price{font-family:'Sora',sans-serif;font-size:18px;font-weight:700;color:#1e3a63;white-space:nowrap;}
-  .rc-group{margin-top:10px;}
-  .rc-group-t{font-size:10px;font-weight:700;color:#1e3a63;text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px;}
-  .rc-item{font-size:11.5px;color:#374151;line-height:1.5;padding-left:10px;border-left:2px solid #dfe5ee;margin-bottom:2px;}
-  .rc-extras{margin-bottom:16px;}
-  .rc-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #f1f3f6;font-size:12px;color:#374151;}
-  .rc-row b{color:#1e3a63;white-space:nowrap;}
-  .rc-totals{background:linear-gradient(135deg,#060c17,#0f2140);border-radius:12px;padding:16px 18px;color:#fff;}
-  .rc-t-row{display:flex;justify-content:space-between;padding:3px 0;font-size:12px;color:rgba(255,255,255,.72);}
-  .rc-t-row span:last-child{color:#fff;font-weight:600;}
-  .rc-t-div{height:1px;background:rgba(255,255,255,.14);margin:10px 0;}
-  .rc-t-total{display:flex;justify-content:space-between;align-items:center;}
-  .rc-t-total span:first-child{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;}
-  .rc-t-total span:last-child{font-family:'Sora',sans-serif;font-size:24px;font-weight:700;letter-spacing:-.02em;}
-  .rc-foot{background:#f8f9fb;border-top:1px solid #eef0f3;padding:14px 24px;text-align:center;font-size:10px;color:#8a94a6;line-height:1.6;}
+  .rc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-bottom:22px;border-bottom:2px solid #0f2140;}
+  .rc-top img{width:118px;height:auto;display:block;}
+  .rc-doc{text-align:right;}
+  .rc-doc-title{font-family:'Sora',sans-serif;font-size:21px;font-weight:700;letter-spacing:-.02em;color:#0f2140;}
+  .rc-doc-meta{margin-top:8px;font-size:11px;color:#6b7686;line-height:1.75;}
+  .rc-doc-meta b{color:#1a2233;font-weight:600;}
+  .rc-info{display:flex;margin-top:22px;border:1px solid #e1e6ee;border-radius:10px;}
+  .rc-info>div{flex:1;padding:13px 15px;border-right:1px solid #e1e6ee;}
+  .rc-info>div:last-child{border-right:0;}
+  .rc-label{font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a94a6;}
+  .rc-value{margin-top:4px;font-size:13px;font-weight:600;color:#1a2233;}
+  .rc-sub{margin-top:2px;font-size:11px;color:#6b7686;}
+  .rc-table{width:100%;margin-top:26px;border-collapse:collapse;}
+  .rc-table th{padding:0 0 9px;text-align:left;font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a94a6;border-bottom:1px solid #c9d1dd;}
+  .rc-table th.r,.rc-table td.r{text-align:right;white-space:nowrap;}
+  .rc-table td{padding:14px 0;vertical-align:top;border-bottom:1px solid #edf0f4;font-size:12.5px;}
+  .rc-table tr{page-break-inside:avoid;break-inside:avoid;}
+  .rc-name{font-weight:600;color:#1a2233;}
+  .rc-amount{font-family:'Sora',sans-serif;font-weight:600;color:#0f2140;}
+  .rc-incl{margin-top:10px;}
+  .rc-incl-t{margin:10px 0 5px;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0f2140;}
+  .rc-incl-t:first-child{margin-top:0;}
+  .rc-cols{display:flex;gap:18px;}
+  .rc-cols>div{flex:1;}
+  .rc-cols span{display:block;padding-bottom:3px;font-size:10.5px;line-height:1.4;color:#566175;}
+  .rc-totals{width:270px;margin:20px 0 0 auto;}
+  .rc-t-row{display:flex;justify-content:space-between;padding:5px 0;font-size:12px;color:#566175;}
+  .rc-t-row span:last-child{color:#1a2233;font-weight:500;}
+  .rc-t-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;padding-top:12px;border-top:2px solid #0f2140;}
+  .rc-t-total span:first-child{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0f2140;}
+  .rc-t-total span:last-child{font-family:'Sora',sans-serif;font-size:23px;font-weight:700;letter-spacing:-.02em;color:#0f2140;}
+  .rc-note{margin-top:26px;padding:13px 16px;background:#f4f6fa;border-radius:8px;font-size:10.5px;line-height:1.65;color:#566175;}
+  .rc-note b{color:#1a2233;font-weight:600;}
+  .rc-foot{display:flex;justify-content:space-between;gap:20px;margin-top:22px;padding-top:16px;border-top:1px solid #e1e6ee;font-size:10.5px;line-height:1.7;color:#6b7686;}
+  .rc-foot b{color:#1a2233;font-weight:600;}
+  .rc-foot-r{text-align:right;}
+  .rc-totals,.rc-note,.rc-foot,.rc-info{page-break-inside:avoid;break-inside:avoid;}
 `;
 
 const absolute = path => new URL(path, document.baseURI).href;
@@ -46,112 +57,146 @@ let logoData = null;
 async function logoDataURI() {
   if (!logoData) {
     try {
-      const svg = await (await fetch(absolute('assets/img/logo.svg'))).text();
+      const svg = await (await fetch(absolute('assets/img/logo-dark.svg'))).text();
       logoData = `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(svg)))}`;
     } catch {
-      logoData = absolute('assets/img/logo.svg');
+      logoData = absolute('assets/img/logo-dark.svg');
     }
   }
   return logoData;
 }
 
+const contactName = c => c.label.split('·').pop().trim();
+const handle = href => `@${href.replace(/\/+$/, '').split('/').pop()}`;
+
+/** Lista de servicios incluidos en dos columnas equilibradas. */
+function includesHTML(plan) {
+  const col = items => `<div>${items.map(i => `<span>• ${escapeHTML(i)}</span>`).join('')}</div>`;
+  return plan.benefits.map(g => {
+    const half = Math.ceil(g.items.length / 2);
+    return `<div class="rc-incl-t">${escapeHTML(g.label)}</div>
+      <div class="rc-cols">${col(g.items.slice(0, half))}${g.items.length > 1 ? col(g.items.slice(half)) : ''}</div>`;
+  }).join('');
+}
+
 function buildReceiptBody(logoSrc) {
   const q = computeQuote(state);
-  const benefits = q.plan.benefits.map(g => `
-    <div class="rc-group">
-      <div class="rc-group-t">${escapeHTML(g.label)}</div>
-      ${g.items.map(i => `<div class="rc-item">${escapeHTML(i)}</div>`).join('')}
-    </div>`).join('');
+  const today = formatDate();
+  const km = q.transferKm !== null ? q.transferKm.toLocaleString('es-PY') : null;
+  const hasTransfer = q.transfer > 0 || q.transferConsult || q.transferKm !== null;
 
-  const extras = q.extras.length ? `
-    <div class="rc-extras">
-      <div class="rc-label">Servicios adicionales</div>
-      ${q.extras.map(e => `<div class="rc-row"><span>${escapeHTML(e.label)}</span><b>${formatGs(e.price)}</b></div>`).join('')}
-    </div>` : '';
+  const transferValue = q.transferConsult ? 'A consultar' : q.transfer > 0 ? formatGs(q.transfer) : 'Sin costo';
+  const transferSub = [km && `${km} km`, q.transferLabel].filter(Boolean).join(' · ');
 
-  let transferRow = '';
-  if (q.transfer > 0) transferRow = `<div class="rc-t-row"><span>Traslado a domicilio</span><span>${formatGs(q.transfer)}</span></div>`;
-  else if (q.transferConsult) transferRow = '<div class="rc-t-row"><span>Traslado a domicilio</span><span>A consultar</span></div>';
+  const rows = [`
+    <tr>
+      <td>
+        <div class="rc-name">${escapeHTML(q.plan.name)}</div>
+        <div class="rc-sub">Duración estimada: ${escapeHTML(q.plan.time)}</div>
+        <div class="rc-incl">${includesHTML(q.plan)}</div>
+      </td>
+      <td class="r rc-amount">${formatGs(q.base)}</td>
+    </tr>`];
+  q.extras.forEach(e => rows.push(`
+    <tr><td><div class="rc-name">${escapeHTML(e.label)}</div></td><td class="r rc-amount">${formatGs(e.price)}</td></tr>`));
+  if (hasTransfer) rows.push(`
+    <tr>
+      <td><div class="rc-name">Traslado a domicilio</div>${transferSub ? `<div class="rc-sub">${escapeHTML(transferSub)}</div>` : ''}</td>
+      <td class="r rc-amount">${transferValue}</td>
+    </tr>`);
+
+  const wa = catalog.contacts.filter(c => c.whatsapp);
+  const ig = catalog.contacts.find(c => c.label.toLowerCase() === 'instagram');
 
   return `
     <div class="rc">
-      <div class="rc-head">
+      <div class="rc-top">
         <img src="${logoSrc}" alt="ATTX Detailing">
-        <div class="rc-head-r">
-          <div class="rc-kicker">Presupuesto estimado</div>
-          <div class="rc-title">ATTX Detailing</div>
+        <div class="rc-doc">
+          <div class="rc-doc-title">Presupuesto</div>
+          <div class="rc-doc-meta">
+            N.º <b>${quoteRef(q)}</b><br>
+            Emitido el <b>${today}</b><br>
+            Válido hasta el <b>${lastDayOfMonth()}</b>
+          </div>
         </div>
       </div>
-      <div class="rc-body">
-        <div class="rc-meta">
-          <div>
-            <div class="rc-label">Vehículo</div>
-            <div class="rc-value">${escapeHTML(q.vehicleLabel)}${q.model ? ` — ${escapeHTML(q.model)}` : ''}</div>
-          </div>
-          <div style="text-align:right">
-            <div class="rc-label">Válido hasta</div>
-            <div class="rc-value">${lastDayOfMonth()}</div>
-          </div>
+
+      <div class="rc-info">
+        <div>
+          <div class="rc-label">Vehículo</div>
+          <div class="rc-value">${escapeHTML(q.vehicleLabel)}</div>
+          <div class="rc-sub">${q.model ? escapeHTML(q.model) : 'Modelo no indicado'}</div>
         </div>
-        <div class="rc-plan">
-          <div class="rc-plan-top">
-            <div>
-              <div class="rc-plan-name">${escapeHTML(q.plan.name)}</div>
-              <div class="rc-plan-time">Duración estimada: ${escapeHTML(q.plan.time)}</div>
-            </div>
-            <div class="rc-plan-price">${formatGs(q.base)}</div>
-          </div>
-          <div class="rc-label">Servicios incluidos</div>
-          ${benefits}
+        <div>
+          <div class="rc-label">Plan</div>
+          <div class="rc-value">${escapeHTML(q.plan.shortName)}</div>
+          <div class="rc-sub">${escapeHTML(q.plan.time)}</div>
         </div>
-        ${extras}
-        <div class="rc-totals">
-          <div class="rc-t-row"><span>Subtotal plan</span><span>${formatGs(q.base)}</span></div>
-          ${q.extrasTotal > 0 ? `<div class="rc-t-row"><span>Subtotal extras</span><span>${formatGs(q.extrasTotal)}</span></div>` : ''}
-          ${transferRow}
-          <div class="rc-t-div"></div>
-          <div class="rc-t-total"><span>Total estimado</span><span>${formatGs(q.total)}</span></div>
+        <div>
+          <div class="rc-label">Servicio</div>
+          <div class="rc-value">${hasTransfer ? 'A domicilio' : 'En taller'}</div>
+          <div class="rc-sub">${hasTransfer ? (escapeHTML(transferSub) || 'Traslado a consultar') : 'Sin traslado'}</div>
         </div>
       </div>
+
+      <table class="rc-table">
+        <thead><tr><th>Detalle del servicio</th><th class="r">Importe</th></tr></thead>
+        <tbody>${rows.join('')}</tbody>
+      </table>
+
+      <div class="rc-totals">
+        <div class="rc-t-row"><span>Plan base</span><span>${formatGs(q.base)}</span></div>
+        ${q.extrasTotal > 0 ? `<div class="rc-t-row"><span>Servicios adicionales</span><span>${formatGs(q.extrasTotal)}</span></div>` : ''}
+        ${hasTransfer ? `<div class="rc-t-row"><span>Traslado</span><span>${transferValue}</span></div>` : ''}
+        <div class="rc-t-total"><span>Total estimado</span><span>${formatGs(q.total)}</span></div>
+      </div>
+
+      <div class="rc-note">
+        <b>Importante:</b> este es un presupuesto estimado y puede variar según el estado real del vehículo.
+        Se confirma por WhatsApp antes de comenzar el servicio. Válido hasta el ${lastDayOfMonth()}.
+      </div>
+
       <div class="rc-foot">
-        Precios estimados sujetos al estado del vehículo.<br>
-        © ${new Date().getFullYear()} ATTX Detailing™. Todos los derechos reservados.
+        <div>
+          ${wa.map(c => `<b>${escapeHTML(contactName(c))}</b> · ${formatPhone(c.whatsapp)}`).join('<br>')}
+        </div>
+        <div class="rc-foot-r">
+          ${ig ? `<b>${escapeHTML(handle(ig.href))}</b><br>` : ''}
+          © ${new Date().getFullYear()} ATTX Detailing™
+        </div>
       </div>
     </div>`;
 }
 
 async function printBudget() {
-  const win = window.open('', '_blank', 'width=720,height=900');   // debe abrirse en el clic del usuario
+  const win = window.open('', '_blank', 'width=760,height=900');   // debe abrirse en el clic del usuario
   if (!win) { toast('Habilitá las ventanas emergentes para imprimir'); return; }
   const logo = await logoDataURI();
-
-  let wm = '';   // marca de agua (solo al imprimir)
-  for (let r = 0; r < 12; r++) for (let c = 0; c < 5; c++) wm += `<span style="top:${r * 120 - 80}px;left:${c * 260 - 60}px">ATTX</span>`;
+  const q = computeQuote(state);
 
   win.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8">
-    <title>Presupuesto · ATTX Detailing</title>
+    <title>Presupuesto ${quoteRef(q)} · ATTX Detailing</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <style>
       @font-face{font-family:'Inter';src:url('${absolute('assets/fonts/inter-latin-wght-normal.woff2')}') format('woff2');font-weight:100 900;}
       @font-face{font-family:'Sora';src:url('${absolute('assets/fonts/sora-latin-wght-normal.woff2')}') format('woff2');font-weight:100 800;}
-      body{margin:0;padding:16px;background:#f1f3f6;}
+      body{margin:0;padding:20px 16px;background:#eef1f6;}
       ${RECEIPT_CSS}
-      .wm{display:none;position:fixed;inset:0;pointer-events:none;overflow:hidden;}
-      .wm span{position:absolute;font:800 28px 'Sora',sans-serif;color:rgba(30,58,99,.06);letter-spacing:8px;transform:rotate(-38deg);}
+      @page{size:A4;margin:14mm;}
       @media print{
         body{padding:0;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
-        @page{margin:8mm;}
-        .rc{box-shadow:none;border-radius:0;}
-        .wm{display:block;}
+        .rc{max-width:none;padding:0;box-shadow:none;border-radius:0;}
       }
     </style></head>
-    <body><div class="wm">${wm}</div>${buildReceiptBody(logo)}</body></html>`);
+    <body>${buildReceiptBody(logo)}</body></html>`);
   win.document.close();
 
   const doPrint = () => { win.focus(); win.print(); };
-  win.addEventListener('load', () => {
-    if (win.document.fonts?.ready) win.document.fonts.ready.then(doPrint); else doPrint();
-  });
+  const ready = () => (win.document.fonts?.ready ?? Promise.resolve())
+    .then(() => Promise.all([...win.document.images].map(img => img.decode?.().catch(() => {}))));
+  if (win.document.readyState === 'complete') ready().then(doPrint);
+  else win.addEventListener('load', () => ready().then(doPrint));
 }
 
 async function saveImage() {
@@ -160,8 +205,8 @@ async function saveImage() {
   try {
     if (!window.html2canvas) await loadScript(absolute('assets/vendor/html2canvas-1.4.1.min.js'));
     host = document.createElement('div');
-    host.style.cssText = 'position:fixed;left:-10000px;top:0;width:560px;background:#f1f3f6;';
-    host.innerHTML = `<style>${RECEIPT_CSS}</style>${buildReceiptBody(await logoDataURI())}`;
+    host.style.cssText = 'position:fixed;left:-10000px;top:0;width:640px;background:#ffffff;';
+    host.innerHTML = `<style>${RECEIPT_CSS}.rc{box-shadow:none;border-radius:0;}</style>${buildReceiptBody(await logoDataURI())}`;
     document.body.appendChild(host);
     if (document.fonts?.ready) await document.fonts.ready;
     await Promise.all($$('img', host).map(img => img.complete ? null : new Promise(r => { img.onload = img.onerror = r; })));

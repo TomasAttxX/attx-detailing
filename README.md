@@ -25,8 +25,9 @@ assets/
 │   ├── sections.css          Hero, how it works, FAQ, contact CTA, footer
 │   ├── plans.css             Plan carousel and plan detail
 │   ├── quote.css             Extras, quantity and transfer
-│   ├── compare.css           Plan comparison table
+│   ├── compare.css           Plan comparison (table on desktop, tabs on mobile)
 │   ├── tips.css              Tips carousel
+│   ├── motion.css            Animations: logo intro, scroll reveals, glows
 │   ├── summary.css           Fixed total bar
 │   ├── overlays.css          Drawer, dialogs, bottom sheet, toast
 │   └── responsive.css        Breakpoints, reduced motion, print
@@ -36,12 +37,12 @@ assets/
 │   │   ├── catalog.js        ⭐ Prices, plans, extras, transfer fees, contacts
 │   │   └── content.js        ⭐ FAQ, steps, advisor questions, tips
 │   ├── core/                 State (with local persistence), pricing rules, formatting, DOM helpers
-│   ├── components/           Reusable UI: carousel, drawer, dialogs, tips, toast
+│   ├── components/           Reusable UI: carousel, drawer, dialogs, tips, toast, intro (logo zoom-out), motion (scroll reveals)
 │   └── features/             One module per feature: vehicle, plans, extras, transfer,
 │                             compare, advisor, summary, share (WhatsApp/copy), receipt (print/image)
 ├── fonts/                    Sora + Inter (self-hosted, variable)
 ├── vendor/                   Pinned third-party libraries (Lucide icons, html2canvas)
-└── img/                      Logo and favicon
+└── img/                      Logo (light and dark variants) and favicon
 ```
 
 ## How to update prices or content
@@ -55,6 +56,7 @@ The FAQ reads prices and times from the catalog, so it stays in sync automatical
 
 ## Features
 
+- Animated logo intro that zooms out into the page (add `?nointro` to the URL to skip it; skipped automatically with "reduce motion")
 - Instant total with price breakdown, saved in the browser so the customer can come back to it
 - **Send the quote by WhatsApp** (message pre-written, choose between contacts)
 - Plan advisor: two questions and it recommends a plan

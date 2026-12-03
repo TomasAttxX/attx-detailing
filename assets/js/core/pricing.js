@@ -32,6 +32,8 @@ export function computeQuote(s) {
     extrasTotal,
     transfer,
     transferConsult: s.transfer.consult,
+    transferKm: s.transfer.km,
+    transferLabel: s.transfer.label,
     total: base + extrasTotal + transfer,
   };
 }
@@ -52,3 +54,13 @@ export function haversineKm(lat1, lng1, lat2, lng2) {
 /** Precio base más bajo del catálogo (para "Desde X Gs"). */
 export const lowestPrice = () =>
   Math.min(...Object.values(catalog.plans).flatMap(p => Object.values(p.prices)));
+
+/** Código corto y estable del presupuesto: fecha + huella del contenido. */
+export function quoteRef(q, date = new Date()) {
+  const pad = n => String(n).padStart(2, '0');
+  const day = `${String(date.getFullYear()).slice(2)}${pad(date.getMonth() + 1)}${pad(date.getDate())}`;
+  const key = [q.planId, q.vehicleId, q.model, q.extras.map(e => e.label).join(','), q.transfer, q.total].join('|');
+  let h = 0;
+  for (const ch of key) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return `ATTX-${day}-${h.toString(36).toUpperCase().padStart(4, '0').slice(-4)}`;
+}
