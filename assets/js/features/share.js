@@ -3,44 +3,50 @@ import { $, icon, refreshIcons } from '../core/dom.js';
 import { registerActions } from '../core/actions.js';
 import { formatGs, lastDayOfMonth } from '../core/format.js';
 import { state } from '../core/state.js';
-import { computeQuote } from '../core/pricing.js';
+import { computeQuote, quoteRef } from '../core/pricing.js';
 import { catalog } from '../data/catalog.js';
 import { toast } from '../components/toast.js';
 import { openDialog } from '../components/dialog.js';
 
-/** Texto del presupuesto con formato de WhatsApp (*negrita*). */
+/** Quita los caracteres que WhatsApp interpreta como formato (*negrita*, _cursiva_, ~tachado~). */
+const plain = text => String(text).replace(/[*_~`]/g, '');
+
+/** Texto del presupuesto, ordenado en bloques y con el formato de WhatsApp. */
 export function buildBudgetText() {
   const q = computeQuote(state);
-  const lines = [
-    '💎 *ATTX Detailing — Presupuesto*',
+  const rule = '━━━━━━━━━━━━━━━';
+
+  const detail = [`• ${q.plan.name}: ${formatGs(q.base)}`];
+  q.extras.forEach(e => detail.push(`• ${e.label}: ${formatGs(e.price)}`));
+  if (q.transfer > 0) detail.push(`• Traslado a domicilio${q.transferKm ? ` (${q.transferKm.toLocaleString('es-PY')} km)` : ''}: ${formatGs(q.transfer)}`);
+  else if (q.transferConsult) detail.push('• Traslado a domicilio: a consultar');
+
+  return [
+    '*ATTX DETAILING*',
+    `_Presupuesto · Ref. ${quoteRef(q)}_`,
     '',
-    `${state.vehicle === 'auto' ? '🚗' : '🚙'} *${q.vehicleLabel}${q.model ? ` — ${q.model}` : ''}*`,
+    `${q.vehicleId === 'auto' ? '🚗' : '🚙'} *Vehículo*`,
+    `${q.vehicleLabel}${q.model ? ` · ${plain(q.model)}` : ''}`,
     '',
     `${q.plan.emoji} *${q.plan.name}*`,
-    `   ⏱ Duración: ${q.plan.time}`,
-    `   💵 Precio base: ${formatGs(q.base)}`,
-  ];
-  if (q.extras.length) {
-    lines.push('', '➕ *Servicios adicionales:*');
-    q.extras.forEach(e => lines.push(`  • ${e.label}: ${formatGs(e.price)}`));
-  }
-  if (q.transfer > 0) lines.push('', `🚚 Traslado a domicilio: ${formatGs(q.transfer)}`);
-  else if (q.transferConsult) lines.push('', '🚚 Traslado a domicilio: a consultar');
-  lines.push(
+    `⏱ Duración estimada: ${q.plan.time}`,
     '',
-    '─────────────────────',
-    `💵 *TOTAL: ${formatGs(q.total)}*`,
-    '─────────────────────',
+    '📋 *Detalle*',
+    ...detail,
     '',
-    `📅 Válido hasta: ${lastDayOfMonth()}`,
-  );
-  return lines.join('\n');
+    rule,
+    `💰 *TOTAL: ${formatGs(q.total)}*`,
+    rule,
+    '',
+    `📅 Válido hasta el ${lastDayOfMonth()}`,
+    '_Precio estimado, sujeto al estado del vehículo._',
+  ].join('\n');
 }
 
 const whatsappContacts = () => catalog.contacts.filter(c => c.whatsapp);
 
 export function whatsappURL(phone) {
-  const text = `Hola ATTX Detailing, quisiera reservar un turno con este presupuesto:\n\n${buildBudgetText()}`;
+  const text = `Hola ATTX Detailing 👋\nQuiero reservar un turno con este presupuesto:\n\n${buildBudgetText()}\n\n¿Qué día y horario tienen disponible?`;
   return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 }
 

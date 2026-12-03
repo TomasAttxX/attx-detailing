@@ -19,6 +19,8 @@ import { initAdvisor } from './features/advisor.js';
 import { initSummary } from './features/summary.js';
 import { initShare } from './features/share.js';
 import { initReceipt } from './features/receipt.js';
+import { initReveal, initScrollEffects, initSpotlight } from './components/motion.js';
+import { runIntro } from './components/intro.js';
 
 /** Navegación con flechas en los grupos de radio (vehículo y planes). */
 function bindRadioKeys() {
@@ -68,6 +70,10 @@ function init() {
 
   update();            // primer render coherente de todos los módulos
   refreshIcons();
+  initReveal();
+  initScrollEffects();
+  initSpotlight();
+  runIntro();
   $('#drawer').addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) $('[data-action="close-drawer"]').click(); });
 }
 

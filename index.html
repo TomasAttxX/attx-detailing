@@ -32,7 +32,21 @@
   <link rel="stylesheet" href="assets/css/tips.css">
   <link rel="stylesheet" href="assets/css/summary.css">
   <link rel="stylesheet" href="assets/css/overlays.css">
+  <link rel="stylesheet" href="assets/css/motion.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
+
+  <!-- Estado inicial de animaciones (antes del primer pintado, para evitar parpadeos) -->
+  <script>
+    (function () {
+      var h = document.documentElement;
+      h.classList.add('js');
+      var skip = /nointro/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!skip) {
+        h.classList.add('has-intro');
+        setTimeout(function () { h.classList.remove('has-intro'); }, 9000);   // seguro por si algo falla
+      }
+    })();
+  </script>
 
   <script defer src="assets/vendor/lucide-0.263.0.min.js"></script>
   <script type="module" src="assets/js/main.js"></script>
@@ -49,6 +63,16 @@
 </head>
 
 <body id="top">
+  <!-- Intro: logo animado que luego hace zoom out hacia la barra superior -->
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash__bg"></div>
+    <div class="splash__stage">
+      <div class="splash__logo-wrap"><img class="splash__logo" src="assets/img/logo.svg" alt="" width="260" height="152"></div>
+      <span class="splash__line"></span>
+    </div>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
   <a class="skip-link" href="#cotizador">Saltar al cotizador</a>
 
   <!-- ============================== BARRA SUPERIOR ============================== -->
@@ -123,6 +147,7 @@
     </div>
   </aside>
 
+  <div id="page">
   <main id="main">
 
     <!-- ============================== HERO ============================== -->
@@ -153,25 +178,25 @@
     <!-- ============================== CÓMO FUNCIONA ============================== -->
     <section class="section" aria-labelledby="how-title">
       <div class="container container--wide">
-        <header class="section-head">
+        <header class="section-head" data-reveal>
           <p class="eyebrow">Cómo funciona</p>
           <h2 class="section-head__title" id="how-title">Tu presupuesto en 4 pasos</h2>
         </header>
-        <ol class="how" id="steps-list"></ol>
+        <ol class="how" id="steps-list" data-reveal-group></ol>
       </div>
     </section>
 
     <!-- ============================== COTIZADOR ============================== -->
     <section class="section section--quote" id="cotizador" aria-labelledby="quote-title">
       <div class="container">
-        <header class="section-head">
+        <header class="section-head" data-reveal>
           <p class="eyebrow">Cotizador</p>
           <h2 class="section-head__title" id="quote-title">Armá tu presupuesto</h2>
           <p class="section-head__lead">El total se actualiza al instante y queda guardado en tu dispositivo.</p>
         </header>
 
         <!-- Paso 1 · Vehículo -->
-        <section class="step" aria-labelledby="step-vehicle">
+        <section class="step" data-reveal aria-labelledby="step-vehicle">
           <h3 class="step__title" id="step-vehicle"><span class="step__num">1</span>Tu vehículo</h3>
           <div class="segmented" role="radiogroup" aria-label="Tipo de vehículo" id="vehicle-toggle"></div>
           <div class="field">
@@ -181,7 +206,7 @@
         </section>
 
         <!-- Paso 2 · Plan -->
-        <section class="step" id="paso-plan" aria-labelledby="step-plan">
+        <section class="step" data-reveal id="paso-plan" aria-labelledby="step-plan">
           <h3 class="step__title" id="step-plan"><span class="step__num">2</span>Elegí tu plan</h3>
 
           <button class="advisor-cta" type="button" data-action="open-advisor">
@@ -193,21 +218,21 @@
             <i data-lucide="chevron-right"></i>
           </button>
 
-          <div class="carousel">
+          <div class="carousel" data-reveal>
             <div class="carousel__track" id="plans-track" role="radiogroup" aria-label="Planes"></div>
           </div>
           <article class="plan-detail" id="plan-detail" aria-live="polite"></article>
         </section>
 
         <!-- Paso 3 · Extras -->
-        <section class="step" aria-labelledby="step-extras">
+        <section class="step" data-reveal aria-labelledby="step-extras">
           <h3 class="step__title" id="step-extras"><span class="step__num">3</span>Personalizá tu servicio</h3>
           <div class="notice" id="extras-notice" hidden></div>
           <div id="extras-list"></div>
         </section>
 
         <!-- Paso 4 · Traslado -->
-        <section class="step" aria-labelledby="step-transfer">
+        <section class="step" data-reveal aria-labelledby="step-transfer">
           <h3 class="step__title" id="step-transfer"><span class="step__num">4</span>Traslado a domicilio</h3>
           <p class="step__hint">Calculamos el costo según la distancia desde nuestro punto de partida. Hasta 1 km no tiene costo.</p>
 
@@ -253,12 +278,13 @@
     <!-- ============================== COMPARAR PLANES ============================== -->
     <section class="section" id="planes" aria-labelledby="compare-title">
       <div class="container container--wide">
-        <header class="section-head">
+        <header class="section-head" data-reveal>
           <p class="eyebrow">Planes</p>
           <h2 class="section-head__title" id="compare-title">Compará qué incluye cada plan</h2>
           <p class="section-head__lead">Los precios se ajustan al tipo de vehículo que elegiste.</p>
         </header>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="Comparación de planes">
+        <div id="compare-mobile" class="compare-mobile"></div>
+        <div class="table-scroll" data-reveal tabindex="0" role="region" aria-label="Comparación de planes">
           <table class="compare" id="compare-table"></table>
         </div>
       </div>
@@ -267,7 +293,7 @@
     <!-- ============================== CONSEJOS ============================== -->
     <section class="section">
       <div class="container tips" aria-roledescription="carrusel" aria-labelledby="tips-title">
-        <header class="section-head">
+        <header class="section-head" data-reveal>
           <p class="eyebrow">Cuidado</p>
           <h2 class="section-head__title" id="tips-title">Consejos para mantener tu vehículo</h2>
         </header>
@@ -281,18 +307,18 @@
     <!-- ============================== PREGUNTAS FRECUENTES ============================== -->
     <section class="section" id="preguntas" aria-labelledby="faq-title">
       <div class="container">
-        <header class="section-head">
+        <header class="section-head" data-reveal>
           <p class="eyebrow">Ayuda</p>
           <h2 class="section-head__title" id="faq-title">Preguntas frecuentes</h2>
         </header>
-        <div class="faq" id="faq-list"></div>
+        <div class="faq" id="faq-list" data-reveal-group></div>
       </div>
     </section>
 
     <!-- ============================== CONTACTO ============================== -->
     <section class="section" id="contacto" aria-labelledby="cta-title">
       <div class="container container--wide">
-        <div class="cta">
+        <div class="cta" data-reveal>
           <h2 class="cta__title" id="cta-title">¿Listo para que tu vehículo brille?</h2>
           <p class="cta__lead">Escribinos y coordinamos el día y el horario. Si tenés dudas, te asesoramos.</p>
           <div class="cta__actions" id="cta-contacts"></div>
@@ -308,13 +334,15 @@
       <p class="site-footer__note">Los precios son estimados y pueden variar según el estado del vehículo.</p>
     </div>
   </footer>
+  </div>
 
   <!-- ============================== RESUMEN FIJO ============================== -->
   <aside class="summary-bar" aria-label="Resumen del presupuesto">
     <div class="container container--wide summary-bar__inner">
       <button class="summary-bar__info" type="button" data-action="open-sheet" aria-label="Ver el detalle del presupuesto">
         <span class="summary-bar__label">Total estimado <i data-lucide="chevron-up"></i></span>
-        <span class="summary-bar__total" id="total-display" aria-live="polite">—</span>
+        <span class="summary-bar__total" id="total-display" aria-hidden="true">—</span>
+        <span class="visually-hidden" id="total-sr" aria-live="polite"></span>
         <span class="summary-bar__detail" id="summary-detail"></span>
       </button>
       <button class="btn btn--primary btn--lg summary-bar__cta" type="button" data-action="whatsapp"

@@ -6,12 +6,14 @@ import { state, subscribe, reset } from '../core/state.js';
 import { computeQuote } from '../core/pricing.js';
 import { openDialog } from '../components/dialog.js';
 import { toast } from '../components/toast.js';
+import { tweenNumber } from '../components/motion.js';
 
 let lastTotal = null;
 
 function renderBar(q) {
   const totalEl = $('#total-display');
-  totalEl.textContent = formatGs(q.total);
+  tweenNumber(totalEl, q.total, formatGs);
+  $('#total-sr').textContent = `Total estimado ${formatGs(q.total)}`;
   if (lastTotal !== null && lastTotal !== q.total && !REDUCED_MOTION) {
     totalEl.classList.remove('is-bumped');
     void totalEl.offsetWidth;

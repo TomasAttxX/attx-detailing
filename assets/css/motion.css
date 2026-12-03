@@ -1,0 +1,132 @@
+/* Animaciones: intro del logo, aparición al scroll, brillos y microinteracciones.
+   Todo se desactiva con "reducir movimiento" (bloque final). */
+
+/* 1. Intro (logo + zoom out) ------------------------------------------------ */
+.splash { display: none; }
+html.has-intro .splash { display: grid; place-items: center; position: fixed; inset: 0; z-index: 200; }
+.splash__bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(60% 50% at 50% 45%, #10264a 0%, var(--bg) 70%);
+}
+.splash__stage { position: relative; display: grid; justify-items: center; gap: var(--sp-5); }
+.splash__logo-wrap { width: min(62vw, 260px); line-height: 0; will-change: transform; }
+.splash__logo {
+  width: 100%; height: auto;
+  animation: splash-logo 1.5s cubic-bezier(.2, .7, .2, 1) both;
+}
+.splash__line {
+  width: min(40vw, 160px); height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, transparent, var(--brand-light), transparent);
+  transform-origin: center; animation: splash-line 1.4s .5s cubic-bezier(.2, .7, .2, 1) both;
+}
+@keyframes splash-logo {
+  0%   { opacity: 0; transform: scale(.82); filter: blur(10px) brightness(1.6); }
+  60%  { opacity: 1; filter: blur(0) brightness(1.15); }
+  100% { opacity: 1; transform: scale(1); filter: blur(0) brightness(1); }
+}
+@keyframes splash-line { from { transform: scaleX(0); opacity: 0; } 60% { opacity: 1; } to { transform: scaleX(1); opacity: .9; } }
+
+/* Mientras dura la intro: la página y la barra esperan, y el logo de la barra no se duplica */
+html.has-intro #page { opacity: 0; }
+html.has-intro .topbar { opacity: 0; }
+html.has-intro .topbar__logo img { visibility: hidden; }
+
+/* 2. Entrada del hero ------------------------------------------------------- */
+html.js .hero__inner > * { animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
+html.js .hero__inner > :nth-child(1) { animation-delay: .05s; }
+html.js .hero__inner > :nth-child(2) { animation-delay: .17s; }
+html.js .hero__inner > :nth-child(3) { animation-delay: .29s; }
+html.js .hero__inner > :nth-child(4) { animation-delay: .41s; }
+html.js .hero__inner > :nth-child(5) { animation-delay: .53s; }
+html.has-intro:not(.intro-go) .hero__inner > * { animation: none; opacity: 0; }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } }
+
+.hero__glow { animation: glow-drift 14s ease-in-out infinite alternate; }
+.hero__inner { transform: translateY(calc(var(--hero-p, 0) * 36px)); opacity: calc(1 - var(--hero-p, 0) * .55); }
+@keyframes glow-drift { to { transform: translate3d(3%, 4%, 0) scale(1.08); } }
+
+.text-gradient { background-size: 220% 100%; animation: shimmer 6s linear infinite; }
+@keyframes shimmer { to { background-position: -220% 0; } }
+
+.hero__chips li { animation: chip-in .6s cubic-bezier(.2, .7, .2, 1) both; }
+.hero__chips li:nth-child(1) { animation-delay: .7s; } .hero__chips li:nth-child(2) { animation-delay: .8s; }
+.hero__chips li:nth-child(3) { animation-delay: .9s; } .hero__chips li:nth-child(4) { animation-delay: 1s; }
+html.has-intro:not(.intro-go) .hero__chips li { animation: none; opacity: 0; }
+@keyframes chip-in { from { opacity: 0; transform: translateY(10px) scale(.94); } }
+
+/* 3. Aparición al hacer scroll ---------------------------------------------- */
+/* seguro: si el JS no termina de arrancar, el contenido no queda oculto */
+html.js.js-ready .reveal {
+  opacity: 0; transform: translateY(28px) scale(.985);
+  transition: opacity .8s cubic-bezier(.2, .7, .2, 1) var(--d, 0ms), transform .8s cubic-bezier(.2, .7, .2, 1) var(--d, 0ms);
+}
+html.js.js-ready .reveal.is-in { opacity: 1; transform: none; }
+
+/* 4. Barra de progreso ------------------------------------------------------ */
+.progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60;
+  background: linear-gradient(90deg, var(--brand-strong), var(--brand-light));
+  transform-origin: left; transform: scaleX(0); pointer-events: none;
+}
+
+/* 5. Botones, tarjetas y brillos -------------------------------------------- */
+.btn { transition: transform .2s var(--ease), box-shadow .25s var(--ease), background-color .2s var(--ease), border-color .2s var(--ease); }
+.btn:active { transform: scale(.96); }
+.btn--primary { position: relative; overflow: hidden; isolation: isolate; }
+.btn--primary::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .28) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+.btn--primary:hover::after { transform: translateX(120%); transition: transform .8s var(--ease); }
+.btn--lg.btn--primary:not(.summary-bar__cta):hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(74, 127, 212, .4); }
+.hero__actions .btn--primary { animation: cta-pulse 3.2s 2.4s ease-in-out infinite; }
+@keyframes cta-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(74, 127, 212, .5); } 50% { box-shadow: 0 0 0 12px rgba(74, 127, 212, 0); } }
+
+.how__step, .cta { position: relative; overflow: hidden; }
+.how__step::before, .cta::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(126, 168, 236, .16), transparent 70%);
+  transition: opacity .3s var(--ease);
+}
+.how__step:hover::before, .cta:hover::before { opacity: 1; }
+.how__step { transition: transform .3s var(--ease), border-color .3s var(--ease); }
+.how__step:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+
+.plan-card { transition: transform .3s cubic-bezier(.2, .7, .2, 1), border-color .3s var(--ease), opacity .3s var(--ease), box-shadow .3s var(--ease); }
+.plan-card[aria-checked="true"] { box-shadow: 0 10px 30px color-mix(in srgb, var(--plan) 28%, transparent); }
+.plan-card__check .lucide { animation: pop .45s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes pop { from { transform: scale(0) rotate(-40deg); } }
+
+.plan-detail > * { animation: fade-up .45s var(--ease) both; }
+.plan-detail li { animation: item-in .45s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 40ms); }
+@keyframes item-in { from { opacity: 0; transform: translateX(-10px); } }
+
+.summary-bar__total.is-bumped { animation: bump .45s cubic-bezier(.3, 1.6, .5, 1); color: var(--brand-light); }
+.drawer__link { transition: transform .2s var(--ease), background-color .2s var(--ease); }
+.drawer__link:hover { transform: translateX(4px); }
+.drawer.is-open .drawer__section { animation: fade-up .5s var(--ease) both; }
+.drawer.is-open .drawer__section:nth-child(2) { animation-delay: .08s; }
+.drawer.is-open .drawer__section:nth-child(3) { animation-delay: .16s; }
+
+.modal[open]::backdrop { animation: fade-in .3s ease; }
+.modal--sheet[open] { animation: sheet-in .38s cubic-bezier(.2, .8, .2, 1); }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(40px); } }
+.breakdown__row { animation: item-in .4s cubic-bezier(.2, .7, .2, 1) both; }
+.breakdown__row:nth-child(2) { animation-delay: .06s; } .breakdown__row:nth-child(3) { animation-delay: .12s; }
+.breakdown__row:nth-child(4) { animation-delay: .18s; } .breakdown__row:nth-child(5) { animation-delay: .24s; }
+
+.faq__item { transition: border-color .25s var(--ease), background-color .25s var(--ease), transform .25s var(--ease); }
+.faq__item:hover { transform: translateX(3px); }
+
+.toast { transition: opacity .3s var(--ease), transform .4s cubic-bezier(.3, 1.4, .5, 1); }
+
+/* 6. Reducir movimiento ----------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .splash { display: none !important; }
+  html.js .hero__inner > *, .hero__chips li, .hero__glow, .text-gradient, .hero__actions .btn--primary { animation: none !important; }
+  .hero__inner { transform: none; opacity: 1; }
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .btn--primary::after { display: none; }
+  .how__step:hover, .faq__item:hover, .drawer__link:hover { transform: none; }
+}
