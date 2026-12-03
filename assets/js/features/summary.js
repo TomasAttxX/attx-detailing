@@ -9,8 +9,11 @@ import { toast } from '../components/toast.js';
 import { tweenNumber } from '../components/motion.js';
 
 let lastTotal = null;
+let heroGone = false;
 
 function renderBar(q) {
+  document.body.classList.toggle('has-plan', q.hasPlan);
+  if (!q.hasPlan) return;
   const totalEl = $('#total-display');
   tweenNumber(totalEl, q.total, formatGs);
   $('#total-sr').textContent = `Total estimado ${formatGs(q.total)}`;
@@ -55,7 +58,7 @@ function renderSheet(q) {
 function render(s) {
   const q = computeQuote(s);
   renderBar(q);
-  if ($('#quote-sheet').open) renderSheet(q);
+  if (q.hasPlan && $('#quote-sheet').open) renderSheet(q);
 }
 
 export function initSummary() {
@@ -86,7 +89,8 @@ export function initSummary() {
   const hero = $('.hero');
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
-      document.body.classList.toggle('show-bar', !entry.isIntersecting);
+      heroGone = !entry.isIntersecting;
+      document.body.classList.toggle('show-bar', heroGone);
       $('.topbar').classList.toggle('is-scrolled', !entry.isIntersecting);
     }, { rootMargin: '-56px 0px 0px 0px' }).observe(hero);
   } else {

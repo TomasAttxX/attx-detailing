@@ -29,7 +29,7 @@ function buildRows() {
 
 const ROWS = buildRows();
 let key = '';
-let mobilePlan = state.plan;
+let mobilePlan = state.plan || catalog.featuredPlan;
 let lastStatePlan = state.plan;
 
 /* ---------- Tabla (escritorio) ---------- */
@@ -122,7 +122,7 @@ function renderMobile(s, animate) {
 }
 
 function render(s) {
-  if (s.plan !== lastStatePlan) { mobilePlan = s.plan; lastStatePlan = s.plan; }   // la ficha sigue al plan elegido
+  if (s.plan !== lastStatePlan) { mobilePlan = s.plan || mobilePlan; lastStatePlan = s.plan; }   // la ficha sigue al plan elegido
   const nextKey = `${s.vehicle}|${s.plan}|${mobilePlan}`;
   if (nextKey === key) return;
   const planChanged = key !== '' && !key.endsWith(`|${mobilePlan}`);

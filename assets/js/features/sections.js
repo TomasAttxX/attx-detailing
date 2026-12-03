@@ -25,6 +25,9 @@ export function initSections() {
       ${icon(c.icon)}<span>${c.label}</span>
     </a>`).join('');
 
+  $('#footer-contacts').insertAdjacentHTML('beforeend', catalog.contacts.map(c => `
+    <a href="${c.href}" target="_blank" rel="noopener noreferrer">${icon(c.icon)}<span>${c.label}</span></a>`).join(''));
+
   $('#hero-from').textContent = formatGs(lowestPrice());
   $('#year').textContent = new Date().getFullYear();
   refreshIcons();

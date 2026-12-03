@@ -86,7 +86,12 @@ function render(s) {
   });
 
   const notice = $('#extras-notice');
-  if (s.plan === 'interior') {
+  if (!s.plan) {
+    notice.className = 'notice';
+    notice.innerHTML = `${icon('info')}<div><strong>Primero elegí tu plan</strong>Los extras se habilitan cuando elegís un plan en el paso 2. Podés ver los precios desde ya.</div>`;
+    notice.hidden = false;
+    refreshIcons();
+  } else if (s.plan === 'interior') {
     notice.className = 'notice notice--success';
     notice.innerHTML = `${icon('check-circle-2')}<div><strong>Plan exclusivamente interior</strong>Los servicios marcados en verde ya están incluidos en el precio. No es posible sumar otros extras.</div>`;
     notice.hidden = false;

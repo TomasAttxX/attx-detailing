@@ -7,7 +7,7 @@ import { computeQuote } from '../core/pricing.js';
 
 const STEPS = [
   { id: 'paso-vehiculo', label: 'Vehículo', value: q => q.vehicleLabel },
-  { id: 'paso-plan', label: 'Plan', value: q => q.plan.shortName.replace(/^Plan /, '') },
+  { id: 'paso-plan', label: 'Plan', value: q => (q.plan ? q.plan.shortName.replace(/^Plan /, '') : 'Sin elegir') },
   { id: 'paso-extras', label: 'Extras', value: q => (q.extras.length ? `${q.extras.length} ${q.extras.length === 1 ? 'extra' : 'extras'}` : 'Sin extras') },
   {
     id: 'paso-traslado', label: 'Traslado',

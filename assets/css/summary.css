@@ -10,7 +10,7 @@
   transform: translateY(110%);
   transition: transform 350ms var(--ease);
 }
-body.show-bar .summary-bar { transform: none; }
+body.show-bar.has-plan .summary-bar { transform: none; }
 
 .summary-bar__inner { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); }
 

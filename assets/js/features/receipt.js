@@ -52,50 +52,50 @@ const RECEIPT_CSS = `
 
 const absolute = path => new URL(path, document.baseURI).href;
 
-/* Imagen para WhatsApp: misma paleta oscura que la web. Montos en Inter (alinea bien en html2canvas). Solo flex. */
+/* Imagen para WhatsApp: fondo blanco con recuadros azules. Montos en Inter (alinea bien en html2canvas). Solo flex. */
 const IMAGE_CSS = `
-  .ri{width:540px;font-family:'Inter',system-ui,sans-serif;color:#f4f7fc;background:#0b1525;line-height:1.45;overflow:hidden;}
+  .ri{width:540px;font-family:'Inter',system-ui,sans-serif;color:#1a2233;background:#ffffff;line-height:1.45;overflow:hidden;}
   .ri *{box-sizing:border-box;margin:0;padding:0;}
   .ri svg{display:block;}
   .ri-vehicle svg,.ri-plan-time svg,.ri-next svg{position:relative;top:3px;}
-  .ri-head{position:relative;padding:28px 28px 30px;background:linear-gradient(160deg,#101d33 0%,#0b1525 70%);border-bottom:1px solid rgba(255,255,255,.08);overflow:hidden;}
-  .ri-glow{position:absolute;right:-120px;top:-140px;width:340px;height:340px;border-radius:50%;background:radial-gradient(closest-side,rgba(74,127,212,.38),rgba(74,127,212,0));}
+  .ri-head{position:relative;padding:28px 28px 28px;background:linear-gradient(150deg,#16315c 0%,#0f2140 70%);color:#fff;overflow:hidden;}
+  .ri-glow{position:absolute;right:-120px;top:-140px;width:340px;height:340px;border-radius:50%;background:radial-gradient(closest-side,rgba(110,160,235,.35),rgba(110,160,235,0));}
   .ri-row{position:relative;display:flex;justify-content:space-between;align-items:center;}
   .ri-head img{width:88px;height:auto;display:block;}
-  .ri-ref{text-align:right;font-size:11.5px;line-height:1.6;color:#a9b6c9;}
-  .ri-ref b{color:#f4f7fc;font-weight:600;}
-  .ri-eyebrow{position:relative;margin-top:26px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#7ea8ec;}
-  .ri-title{position:relative;margin-top:6px;font-family:'Sora',sans-serif;font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1.15;}
-  .ri-vehicle{position:relative;display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:#a9b6c9;}
-  .ri-vehicle b{color:#f4f7fc;font-weight:600;}
+  .ri-ref{text-align:right;font-size:11.5px;line-height:1.6;color:#b9c8df;}
+  .ri-ref b{color:#fff;font-weight:600;}
+  .ri-eyebrow{position:relative;margin-top:24px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8fb4ee;}
+  .ri-title{position:relative;margin-top:6px;font-family:'Sora',sans-serif;font-size:28px;font-weight:700;letter-spacing:-.03em;line-height:1.15;color:#fff;}
+  .ri-vehicle{position:relative;display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:#b9c8df;}
+  .ri-vehicle b{color:#fff;font-weight:600;}
   .ri-body{padding:22px 28px 24px;}
-  .ri-h{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#75849a;margin-bottom:10px;}
-  .ri-plan{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:#101d33;border:1px solid var(--pc-border);}
-  .ri-plan-ic{flex:none;width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--pc-bg);}
+  .ri-h{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8a94a6;margin-bottom:10px;}
+  .ri-plan{display:flex;align-items:center;gap:14px;padding:16px;border-radius:14px;background:var(--pc-soft);border:1.5px solid var(--pc-border);}
+  .ri-plan-ic{flex:none;width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--pc-border);}
   .ri-plan-main{flex:1;}
-  .ri-plan-name{font-family:'Sora',sans-serif;font-size:17px;font-weight:700;letter-spacing:-.01em;}
-  .ri-plan-time{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:12.5px;color:#a9b6c9;}
+  .ri-plan-name{font-family:'Sora',sans-serif;font-size:17px;font-weight:700;letter-spacing:-.01em;color:#0f2140;}
+  .ri-plan-time{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:12.5px;color:#566175;}
   .ri-list{margin-top:22px;}
-  .ri-line{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.07);}
-  .ri-line-l{font-size:14px;color:#dbe3ef;}
-  .ri-line-l small{display:block;margin-top:1px;font-size:12px;color:#75849a;}
-  .ri-amt{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;color:#f4f7fc;}
-  .ri-total{margin-top:18px;padding:18px 20px;border-radius:16px;background:#15243d;border:1px solid rgba(74,127,212,.45);}
+  .ri-line{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid #edf0f4;}
+  .ri-line-l{font-size:14px;color:#1a2233;}
+  .ri-line-l small{display:block;margin-top:1px;font-size:12px;color:#8a94a6;}
+  .ri-amt{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;color:#0f2140;}
+  .ri-total{margin-top:18px;padding:18px 20px;border-radius:14px;background:#15315c;}
   .ri-total-row{display:flex;justify-content:space-between;align-items:baseline;}
-  .ri-total-l{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#7ea8ec;}
+  .ri-total-l{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#b9c8df;}
   .ri-total-v{font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#ffffff;}
-  .ri-total-meta{display:flex;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.08);font-size:12px;color:#a9b6c9;}
-  .ri-total-meta b{color:#f4f7fc;font-weight:600;}
-  .ri-incl{margin-top:22px;}
+  .ri-total-meta{display:flex;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.15);font-size:12px;color:#b9c8df;}
+  .ri-total-meta b{color:#fff;font-weight:600;}
+  .ri-incl{margin-top:22px;padding:16px;border-radius:14px;background:#f4f6fa;}
   .ri-cols{display:flex;gap:16px;}
   .ri-cols>div{flex:1;}
-  .ri-cols p{display:flex;gap:7px;padding:3px 0;font-size:12px;line-height:1.4;color:#c3cede;}
+  .ri-cols p{display:flex;gap:7px;padding:3px 0;font-size:12px;line-height:1.4;color:#3b475c;}
   .ri-cols i{flex:none;font-style:normal;font-weight:700;}
-  .ri-next{display:flex;align-items:center;gap:12px;margin-top:22px;padding:14px 16px;border-radius:14px;background:rgba(37,211,102,.1);border:1px solid rgba(74,222,128,.35);font-size:13px;color:#dbe3ef;}
-  .ri-next b{color:#ffffff;font-weight:600;}
-  .ri-note{margin-top:14px;font-size:11.5px;line-height:1.55;color:#75849a;text-align:center;}
-  .ri-foot{padding:16px 28px 20px;background:#060c17;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:12px;line-height:1.6;color:#a9b6c9;}
-  .ri-foot b{color:#f4f7fc;font-weight:600;}
+  .ri-next{display:flex;align-items:center;gap:12px;margin-top:18px;padding:14px 16px;border-radius:14px;background:#e9f8ef;border:1px solid #b6e6c8;font-size:13px;color:#1a2233;}
+  .ri-next b{color:#0f2140;font-weight:600;}
+  .ri-note{margin-top:14px;font-size:11.5px;line-height:1.55;color:#8a94a6;text-align:center;}
+  .ri-foot{padding:16px 28px 20px;background:#0f2140;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:12px;line-height:1.6;color:#b9c8df;}
+  .ri-foot b{color:#fff;font-weight:600;}
   .ri-foot-r{text-align:right;}
 `;
 
@@ -142,7 +142,7 @@ function buildImageBody(logoSrc) {
     `<div class="ri-line"><div class="ri-line-l">${label}${sub ? `<small>${sub}</small>` : ''}</div><div class="ri-amt">${amount}</div></div>`;
 
   return `
-    <div class="ri" style="--pc-border:${rgba(color, 0.35)};--pc-bg:${rgba(color, 0.15)}">
+    <div class="ri" style="--pc-border:${rgba(color, 0.45)};--pc-soft:${rgba(color, 0.09)}">
       <div class="ri-head">
         <div class="ri-glow"></div>
         <div class="ri-row">
@@ -160,7 +160,7 @@ function buildImageBody(logoSrc) {
           <div class="ri-plan-ic">${svgIcon(q.plan.icon, color, 22)}</div>
           <div class="ri-plan-main">
             <div class="ri-plan-name">${escapeHTML(q.plan.name)}</div>
-            <div class="ri-plan-time">${svgIcon('clock', '#a9b6c9', 13)}<span>Duración estimada: ${escapeHTML(q.plan.time)}</span></div>
+            <div class="ri-plan-time">${svgIcon('clock', '#566175', 13)}<span>Duración estimada: ${escapeHTML(q.plan.time)}</span></div>
           </div>
         </div>
 
@@ -181,7 +181,7 @@ function buildImageBody(logoSrc) {
           <div class="ri-cols">${col(items.slice(0, half))}${col(items.slice(half))}</div>
         </div>
 
-        <div class="ri-next">${svgIcon('message-circle', '#4ade80', 20)}<span><b>Próximo paso:</b> escribinos por WhatsApp y coordinamos día y horario.</span></div>
+        <div class="ri-next">${svgIcon('message-circle', '#16a34a', 20)}<span><b>Próximo paso:</b> escribinos por WhatsApp y coordinamos día y horario.</span></div>
         <p class="ri-note">Precio estimado, puede variar según el estado del vehículo.</p>
       </div>
 
@@ -346,13 +346,13 @@ async function saveImage() {
   try {
     if (!window.html2canvas) await loadScript(absolute('assets/vendor/html2canvas-1.4.1.min.js'));
     host = document.createElement('div');
-    host.style.cssText = 'position:fixed;left:-10000px;top:0;width:540px;background:#0b1525;';
+    host.style.cssText = 'position:fixed;left:-10000px;top:0;width:540px;background:#ffffff;';
     host.innerHTML = `<style>${IMAGE_CSS}</style>${buildImageBody(await logoWhiteURI())}`;
     document.body.appendChild(host);
     if (document.fonts?.ready) await document.fonts.ready;
     await Promise.all($$('img', host).map(img => img.complete ? null : new Promise(r => { img.onload = img.onerror = r; })));
 
-    const canvas = await window.html2canvas($('.ri', host), { scale: 2, useCORS: true, backgroundColor: '#0b1525', logging: false });
+    const canvas = await window.html2canvas($('.ri', host), { scale: 2, useCORS: true, backgroundColor: '#ffffff', logging: false });
     const slug = (state.model.trim() || state.vehicle).toLowerCase().replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '');
     const name = `presupuesto-attx-${slug || 'vehiculo'}.jpg`;
     const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.92));
