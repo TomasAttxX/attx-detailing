@@ -4,9 +4,9 @@
 .extras-group__title {
   display: flex; align-items: center; gap: var(--sp-2);
   margin-bottom: var(--sp-3);
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: var(--fs-xs);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text-subtle);
@@ -76,7 +76,7 @@
 .qty__btn:hover:not(:disabled) { border-color: var(--brand); }
 .qty__btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .qty__btn .lucide { width: 16px; height: 16px; }
-.qty__value { min-width: 2ch; text-align: center; font-family: var(--font-display); font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.qty__value { min-width: 2ch; text-align: center; font-family: var(--font-body); font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
 
 /* Traslado */
 .divider-text {

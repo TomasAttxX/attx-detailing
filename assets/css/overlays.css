@@ -26,9 +26,9 @@
 .drawer__body { flex: 1; padding: var(--sp-4) var(--sp-5); display: grid; align-content: start; gap: var(--sp-6); }
 .drawer__title {
   margin-bottom: var(--sp-3);
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: var(--fs-xs);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--text-subtle);
@@ -84,7 +84,7 @@
   border-bottom: 1px solid var(--border);
   border-top: 3px solid var(--plan);
 }
-.modal__title { font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 800; }
+.modal__title { font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 700; }
 .modal__body { padding: var(--sp-5); overflow-y: auto; display: grid; gap: var(--sp-4); }
 .modal__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-2); }
 .stat {
@@ -94,7 +94,7 @@
   background: var(--surface-2);
 }
 .stat__label { font-size: var(--fs-xs); color: var(--text-subtle); }
-.stat__value { font-family: var(--font-display); font-size: var(--fs-sm); font-weight: 700; font-variant-numeric: tabular-nums; }
+.stat__value { font-family: var(--font-body); font-size: var(--fs-sm); font-weight: 700; font-variant-numeric: tabular-nums; }
 
 .toast {
   position: fixed; left: 50%; z-index: 300;
@@ -113,7 +113,13 @@
   transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
   pointer-events: none;
 }
-.toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+.toast.is-visible { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.toast__action {
+  margin-left: var(--sp-3); padding: 2px var(--sp-2);
+  border: 0; border-radius: var(--r-sm); background: transparent;
+  color: var(--brand-light); font: 600 var(--fs-sm) var(--font-body); cursor: pointer;
+}
+.toast__action:hover { background: rgba(126, 168, 236, 0.14); }
 
 .noscript {
   position: fixed; inset: auto 16px 16px; z-index: 400;
@@ -146,7 +152,8 @@
 .sheet-meta .lucide { width: 16px; height: 16px; color: var(--brand-light); }
 .sheet-meta b { color: var(--text); font-weight: 600; }
 .sheet-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
-.sheet-actions .btn { flex: 1 1 120px; }
+.sheet-actions .btn { flex: 1 1 0; min-width: 0; padding-inline: var(--sp-2); }
+.sheet-hint { margin-top: calc(var(--sp-2) * -1); font-size: var(--fs-xs); color: var(--text-subtle); text-align: center; }
 
 @media (max-width: 639px) {
   .modal--sheet { margin: auto auto 0; border-radius: var(--r-xl) var(--r-xl) 0 0; max-height: 92dvh; }

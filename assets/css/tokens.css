@@ -32,7 +32,9 @@
   --plan-premium:   #d9ab78;
   --plan-interior:  #4ade80;
 
-  /* Tipografía */
+  /* Tipografía — dos familias con roles fijos:
+     Sora  (display): titulares, títulos de sección/paso/tarjeta y precios. Pesos 600–700.
+     Inter (body):    todo lo demás — texto, botones, etiquetas, chips, formularios. Pesos 400–600. */
   --font-display: 'Sora', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body:    'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --fs-xs:  0.75rem;    /* 12 */

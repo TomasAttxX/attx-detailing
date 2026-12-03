@@ -100,12 +100,12 @@
 .stepnav__num {
   flex: none; display: grid; place-items: center;
   width: 24px; height: 24px; border-radius: 50%;
-  font: 700 11px var(--font-display);
+  font: 600 11px var(--font-body);
   border: 1px solid var(--border-strong); color: var(--text-muted);
   transition: all var(--dur) var(--ease);
 }
 .stepnav__text { display: grid; min-width: 0; line-height: 1.25; }
-.stepnav__label { font: 700 11px var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; }
+.stepnav__label { font: 600 11px var(--font-body); letter-spacing: 0.04em; text-transform: uppercase; }
 .stepnav__value { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; color: var(--text-subtle); }
 .stepnav__item.is-active { background: rgba(74, 127, 212, 0.14); color: var(--text); }
 .stepnav__item.is-active .stepnav__num { background: var(--brand-strong); border-color: var(--brand-strong); color: #fff; box-shadow: 0 0 0 4px rgba(74, 127, 212, 0.2); }
@@ -118,3 +118,22 @@
   .stepnav__item { flex-direction: column; justify-content: center; gap: 2px; padding: var(--sp-2) 2px; text-align: center; }
   .stepnav__text { justify-items: center; width: 100%; }
 }
+
+/* Guía entre pasos */
+.step__next {
+  display: flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  width: 100%; min-height: 44px; margin-top: var(--sp-4);
+  border: 1px dashed var(--border-strong); border-radius: var(--r-md);
+  background: transparent; color: var(--text-muted);
+  font: 500 var(--fs-sm) var(--font-body); cursor: pointer;
+  transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+.step__next .lucide { width: 16px; height: 16px; transition: transform var(--dur) var(--ease); }
+.step__next:hover { color: var(--text); border-color: var(--brand); background: rgba(74, 127, 212, 0.08); }
+.step__next:hover .lucide { transform: translateY(2px); }
+.step__link {
+  display: inline-flex; align-items: center; gap: var(--sp-2); margin-top: var(--sp-3);
+  font-size: var(--fs-sm); font-weight: 500; color: var(--brand-light); text-decoration: none;
+}
+.step__link .lucide { width: 16px; height: 16px; }
+.step__link:hover { text-decoration: underline; text-underline-offset: 3px; }
