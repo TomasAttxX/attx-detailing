@@ -65,7 +65,7 @@ const IMAGE_CSS = `
   .ri-title{position:relative;margin-top:26px;font-family:'Sora',sans-serif;font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.1;}
   .ri-lead{position:relative;margin-top:6px;font-size:13px;color:rgba(255,255,255,.72);}
   .ri-card{position:relative;margin:-50px 20px 0;padding:18px 20px;background:#fff;border-radius:18px;border:1px solid #e3e8f0;box-shadow:0 12px 30px rgba(15,33,64,.16);display:flex;align-items:center;gap:14px;}
-  .ri-dot{flex:none;width:44px;height:44px;border-radius:12px;display:block;text-align:center;line-height:44px;font-family:'Sora',sans-serif;font-weight:700;font-size:18px;color:#0b1525;}
+  .ri-dot{flex:none;width:44px;height:44px;border-radius:12px;display:block;text-align:center;line-height:38px;font-family:'Sora',sans-serif;font-weight:700;font-size:18px;color:#0b1525;}
   .ri-card-main{flex:1;min-width:0;}
   .ri-plan{font-family:'Sora',sans-serif;font-size:17px;font-weight:700;letter-spacing:-.01em;}
   .ri-meta{margin-top:2px;font-size:12px;color:#5b6678;}
@@ -77,7 +77,7 @@ const IMAGE_CSS = `
   .ri-line b{font-family:'Sora',sans-serif;font-weight:600;white-space:nowrap;color:#0f1b2d;}
   .ri-total{margin:18px 0 0;padding:18px 20px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(120deg,#2f63b8,#4a7fd4);color:#fff;}
   .ri-total span{line-height:28px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8);}
-  .ri-total b{line-height:28px;font-family:'Sora',sans-serif;font-size:28px;font-weight:700;letter-spacing:-.03em;}
+  .ri-total b{position:relative;top:-5px;line-height:28px;font-family:'Sora',sans-serif;font-size:28px;font-weight:700;letter-spacing:-.03em;}
   .ri-incl{margin-top:22px;padding:16px 18px;border-radius:14px;background:#f4f7fb;}
   .ri-cols{display:flex;gap:16px;}
   .ri-cols>div{flex:1;}
